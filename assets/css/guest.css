@@ -19,7 +19,7 @@ main {
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--terracotta);
+  color: var(--muted-rose);
   margin-bottom: 0.6rem;
 }
 .portal-title {
@@ -81,7 +81,7 @@ main {
 }
 .portal-card:hover,
 .portal-card:focus-visible {
-  border-top-color: var(--terracotta);
+  border-top-color: var(--muted-rose);
   box-shadow: 0 14px 34px rgba(35, 43, 37, 0.12);
   transform: translateY(-2px);
 }
@@ -105,7 +105,7 @@ main {
   font-family: var(--label);
   font-size: 1.6rem;
   line-height: 1;
-  color: var(--terracotta);
+  color: var(--muted-rose);
   transition: transform 0.2s;
 }
 .portal-card:hover .card-arrow { transform: translateX(4px); }

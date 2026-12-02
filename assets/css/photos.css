@@ -15,7 +15,7 @@
   transition: border-color 0.2s, background 0.2s;
 }
 .file-zone:hover,
-.file-zone.dragover { border-color: var(--terracotta); background: var(--paper-2); }
+.file-zone.dragover { border-color: var(--muted-rose); background: var(--paper-2); }
 .file-zone.has-files { border-style: solid; border-color: var(--forest); }
 .file-zone input[type="file"] { position: absolute; width: 0; height: 0; opacity: 0; }
 .file-zone-icon { font-size: 1.7rem; line-height: 1; margin-bottom: 0.5rem; }

@@ -43,7 +43,7 @@
   transition: border-top-color 0.2s, box-shadow 0.25s, transform 0.1s;
 }
 .btn-method:hover {
-  border-top-color: var(--terracotta);
+  border-top-color: var(--muted-rose);
   box-shadow: 0 10px 26px rgba(35, 43, 37, 0.1);
 }
 .btn-method:active { transform: scale(0.99); }
@@ -77,7 +77,7 @@
   cursor: pointer;
   transition: border-color 0.2s, background 0.2s;
 }
-.slip-upload-area:hover { border-color: var(--terracotta); background: var(--paper-2); }
+.slip-upload-area:hover { border-color: var(--muted-rose); background: var(--paper-2); }
 .slip-upload-area.has-file {
   border-style: solid;
   border-color: var(--forest);

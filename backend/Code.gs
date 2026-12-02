@@ -224,56 +224,56 @@ function sendEditEmail(email, name, token, lang) {
     : "RSVP Confirmation — Nine & Tom's Wedding · July 11, 2027";
 
   const html = isThai ? `
-  <div style="font-family:'Sarabun',sans-serif;max-width:580px;margin:0 auto;background:#faf3ec;padding:0;border:1px solid #d4b896;">
-    <div style="background:#f5e6d8;padding:40px 40px 30px;text-align:center;border-bottom:1px solid #d4b896;">
-      <h1 style="font-size:28px;color:#5c3d2e;margin:0;font-weight:400;letter-spacing:1px;">ไนน์ &amp; ทอม</h1>
-      <p style="color:#8a6552;font-size:13px;letter-spacing:2px;margin:6px 0 0;">11 กรกฎาคม 2570</p>
+  <div style="font-family:'Sarabun',sans-serif;max-width:580px;margin:0 auto;background:#f5f1e8;padding:0;border:1px solid #d0b7a3;">
+    <div style="background:#ece6d9;padding:40px 40px 30px;text-align:center;border-bottom:1px solid #d0b7a3;">
+      <h1 style="font-size:28px;color:#202b25;margin:0;font-weight:400;letter-spacing:1px;">ไนน์ &amp; ทอม</h1>
+      <p style="color:#565d54;font-size:13px;letter-spacing:2px;margin:6px 0 0;">11 กรกฎาคม 2570</p>
     </div>
     <div style="padding:40px;">
-      <p style="color:#5c3d2e;font-size:16px;">${name}! 🌸</p>
-      <p style="color:#6b4c3b;line-height:1.9;">ได้รับการยืนยันแล้วนะคะ — ดีใจมากเลยที่จะได้เจอกันในวันที่ 11 กรกฎาคม!</p>
-      <p style="color:#6b4c3b;line-height:1.9;">ถ้าอยากแก้ไขข้อมูลอะไรก็ตาม ไม่ว่าจะเป็นเรื่องอาหาร คนมาด้วย หรืออะไรก็ได้ — กดลิงก์ด้านล่างได้เลยนะคะ เก็บอีเมลนี้ไว้ด้วย เพราะเป็นลิงก์ส่วนตัวของคุณ</p>
+      <p style="color:#202b25;font-size:16px;">${name}! 🌸</p>
+      <p style="color:#565d54;line-height:1.9;">ได้รับการยืนยันแล้วนะคะ — ดีใจมากเลยที่จะได้เจอกันในวันที่ 11 กรกฎาคม!</p>
+      <p style="color:#565d54;line-height:1.9;">ถ้าอยากแก้ไขข้อมูลอะไรก็ตาม ไม่ว่าจะเป็นเรื่องอาหาร คนมาด้วย หรืออะไรก็ได้ — กดลิงก์ด้านล่างได้เลยนะคะ เก็บอีเมลนี้ไว้ด้วย เพราะเป็นลิงก์ส่วนตัวของคุณ</p>
       <div style="text-align:center;margin:35px 0;">
         <a href="${editUrl}"
-           style="display:inline-block;background:#8b6914;color:#fff;padding:14px 36px;
+           style="display:inline-block;background:#294537;color:#f5f1e8;padding:14px 36px;
                   text-decoration:none;font-size:12px;letter-spacing:2px;
                   text-transform:uppercase;font-family:Arial,sans-serif;">
           อัปเดต RSVP ของฉัน
         </a>
       </div>
-      <p style="color:#8a6552;font-size:12px;line-height:1.8;text-align:center;">
+      <p style="color:#565d54;font-size:12px;line-height:1.8;text-align:center;">
         ขอให้แก้ไขภายใน <strong>1 มิถุนายน 2570</strong> นะคะ เผื่อมีอะไรเปลี่ยนแปลง<br>
         มีคำถามอะไรก็ทักหาไนน์หรือทอมได้เลยค่ะ 😊
       </p>
-      <hr style="border:none;border-top:1px solid #d4b896;margin:30px 0;">
-      <p style="color:#5c3d2e;font-size:14px;font-style:italic;text-align:center;">
+      <hr style="border:none;border-top:1px solid #d0b7a3;margin:30px 0;">
+      <p style="color:#202b25;font-size:14px;font-style:italic;text-align:center;">
         รอเจอคุณนะคะ 🌸<br>— ไนน์ & ทอม
       </p>
     </div>
   </div>` : `
-  <div style="font-family:'Georgia',serif;max-width:580px;margin:0 auto;background:#faf3ec;padding:0;border:1px solid #d4b896;">
-    <div style="background:#f5e6d8;padding:40px 40px 30px;text-align:center;border-bottom:1px solid #d4b896;">
-      <h1 style="font-size:28px;color:#5c3d2e;margin:0;font-weight:400;letter-spacing:1px;">Nine &amp; Tom</h1>
-      <p style="color:#8a6552;font-size:13px;letter-spacing:3px;text-transform:uppercase;margin:6px 0 0;">July 11, 2027</p>
+  <div style="font-family:'Georgia',serif;max-width:580px;margin:0 auto;background:#f5f1e8;padding:0;border:1px solid #d0b7a3;">
+    <div style="background:#ece6d9;padding:40px 40px 30px;text-align:center;border-bottom:1px solid #d0b7a3;">
+      <h1 style="font-size:28px;color:#202b25;margin:0;font-weight:400;letter-spacing:1px;">Nine &amp; Tom</h1>
+      <p style="color:#565d54;font-size:13px;letter-spacing:3px;text-transform:uppercase;margin:6px 0 0;">July 11, 2027</p>
     </div>
     <div style="padding:40px;">
-      <p style="color:#5c3d2e;font-size:16px;">${name}! 🌸</p>
-      <p style="color:#6b4c3b;line-height:1.8;">You're officially on the list — we are SO excited to see you on July 11th!</p>
-      <p style="color:#6b4c3b;line-height:1.8;">If anything changes between now and then — plus one, dietary needs, anything at all — just use the button below to update your RSVP. Hang onto this email, it's your personal link and always yours to use.</p>
+      <p style="color:#202b25;font-size:16px;">${name}! 🌸</p>
+      <p style="color:#565d54;line-height:1.8;">You're officially on the list — we are SO excited to see you on July 11th!</p>
+      <p style="color:#565d54;line-height:1.8;">If anything changes between now and then — plus one, dietary needs, anything at all — just use the button below to update your RSVP. Hang onto this email, it's your personal link and always yours to use.</p>
       <div style="text-align:center;margin:35px 0;">
         <a href="${editUrl}"
-           style="display:inline-block;background:#8b6914;color:#fff;padding:14px 36px;
+           style="display:inline-block;background:#294537;color:#f5f1e8;padding:14px 36px;
                   text-decoration:none;font-size:12px;letter-spacing:3px;
                   text-transform:uppercase;font-family:Arial,sans-serif;">
           Update My RSVP
         </a>
       </div>
-      <p style="color:#8a6552;font-size:12px;line-height:1.7;text-align:center;">
+      <p style="color:#565d54;font-size:12px;line-height:1.7;text-align:center;">
         Kindly update by <strong>June 1, 2027</strong> if anything changes.<br>
         Questions? Just reach out to Nine or Tom directly — we don't bite 😊
       </p>
-      <hr style="border:none;border-top:1px solid #d4b896;margin:30px 0;">
-      <p style="color:#5c3d2e;font-size:14px;font-style:italic;text-align:center;">
+      <hr style="border:none;border-top:1px solid #d0b7a3;margin:30px 0;">
+      <p style="color:#202b25;font-size:14px;font-style:italic;text-align:center;">
         Can't wait to celebrate with you 🌸<br>— Nine &amp; Tom
       </p>
     </div>

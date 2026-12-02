@@ -49,7 +49,7 @@
   margin-bottom: 1.2rem;
   min-height: 2.6rem;
 }
-.voice-timer.recording { color: var(--oxblood); }
+.voice-timer.recording { color: var(--chocolate); }
 
 .record-btn {
   display: flex;
@@ -64,16 +64,16 @@
   cursor: pointer;
   transition: background 0.2s, border-color 0.2s, transform 0.1s;
 }
-.record-btn:hover { background: var(--oxblood); border-color: var(--oxblood); }
+.record-btn:hover { background: var(--chocolate); border-color: var(--chocolate); }
 .record-btn:active { transform: scale(0.96); }
 .record-btn.recording {
-  background: var(--oxblood);
-  border-color: var(--oxblood);
+  background: var(--chocolate);
+  border-color: var(--chocolate);
   animation: pulse 1.8s ease-in-out infinite;
 }
 @keyframes pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(92, 36, 30, 0.3); }
-  50%      { box-shadow: 0 0 0 12px rgba(92, 36, 30, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(96, 66, 52, 0.3); }
+  50%      { box-shadow: 0 0 0 12px rgba(96, 66, 52, 0); }
 }
 .record-btn-icon { font-size: 1.7rem; line-height: 1; }
 
@@ -83,7 +83,7 @@ audio { width: 100%; margin-bottom: 0.7rem; }
 
 .fallback-notice {
   display: none;
-  border-left: 2px solid var(--terracotta);
+  border-left: 2px solid var(--muted-rose);
   background: var(--paper-2);
   padding: 0.9rem 1.1rem;
   font-size: 0.98rem;

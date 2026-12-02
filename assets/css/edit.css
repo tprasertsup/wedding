@@ -49,7 +49,7 @@
   color: var(--ink-2);
   margin-top: 1px;
 }
-.radio-grid .radio-card:hover .radio-card-label { color: var(--terracotta); }
+.radio-grid .radio-card:hover .radio-card-label { color: var(--muted-rose); }
 .radio-grid .radio-card.selected {
   border-bottom-style: solid;
   border-bottom-color: var(--forest);
@@ -80,7 +80,7 @@
 
 /* ── Blessing ───────────────────────────────── */
 .blessing-group textarea { min-height: 150px; border-color: var(--ink-2); }
-.blessing-label-icon { color: var(--terracotta); }
+.blessing-label-icon { color: var(--muted-rose); }
 
 .form-note {
   font-size: 0.98rem;

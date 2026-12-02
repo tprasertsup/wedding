@@ -10,12 +10,13 @@
 :root {
   /* Dress-code palette, straight off the card */
   --clay:       #e0a08c;
-  --terracotta: #c2674a;
+  --muted-rose: #a47c7e;
+  --rose:       #c6aead;
   --apricot:    #f5c79b;
   --oat:        #dccdb4;
   --meadow:     #9cb584;
-  --forest:     #2e4034;
-  --oxblood:    #5c241e;
+  --forest:     #294537;
+  --chocolate:  #604234;
   --lilac:      #cfc1ee;
 
   /* Paper & ink */
@@ -52,7 +53,7 @@ body {
 }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
-:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--muted-rose); outline-offset: 3px; }
 ::selection { background: var(--apricot); color: var(--ink); }
 
 h1, h2, h3, h4 {
@@ -94,7 +95,7 @@ h1, h2, h3, h4 {
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--terracotta);
+  color: var(--muted-rose);
 }
 .section-title {
   font-size: clamp(1.9rem, 5.4vw, 2.7rem);
@@ -142,7 +143,7 @@ h1, h2, h3, h4 {
   position: fixed;
   top: 0; left: 0;
   height: 2px; width: 0%;
-  background: var(--terracotta);
+  background: var(--muted-rose);
   z-index: 2000;
   transition: width 0.12s linear;
   pointer-events: none;
@@ -181,8 +182,8 @@ h1, h2, h3, h4 {
   text-decoration: none;
   transition: color 0.2s;
 }
-.nav-logo:hover { color: var(--terracotta); }
-.nav-amp { color: var(--terracotta); }
+.nav-logo:hover { color: var(--muted-rose); }
+.nav-amp { color: var(--muted-rose); }
 /* The hero already says "Nine & Tom" — the compact mark only appears
    once that title has scrolled out of the way */
 #nav.hero-in-view .nav-logo {
@@ -212,7 +213,7 @@ h1, h2, h3, h4 {
   border-bottom: 2px solid transparent;
   transition: color 0.2s, border-color 0.2s;
 }
-.nav-links a:hover { color: var(--ink); border-bottom-color: var(--terracotta); }
+.nav-links a:hover { color: var(--ink); border-bottom-color: var(--muted-rose); }
 .nav-links .nav-rsvp-cta a {
   background: var(--ink);
   color: var(--paper) !important;
@@ -223,8 +224,8 @@ h1, h2, h3, h4 {
   letter-spacing: 0.08em;
 }
 .nav-links .nav-rsvp-cta a:hover {
-  background: var(--terracotta); 
-  border-color: var(--terracotta);
+  background: var(--muted-rose); 
+  border-color: var(--muted-rose);
   color: var(--paper) !important;
 }
 
@@ -293,7 +294,7 @@ h1, h2, h3, h4 {
 }
 .couple-names .ampersand {
   font-size: clamp(1.9rem, 10vw, 3.8rem);
-  color: var(--terracotta);
+  color: var(--muted-rose);
   margin: 0 0.08em;
 }
 .dot-sep { color: var(--clay); }
@@ -366,7 +367,7 @@ h1, h2, h3, h4 {
   text-transform: uppercase;
   transition: background 0.25s, border-color 0.25s;
 }
-.rsvp-button:hover { background: var(--terracotta); border-color: var(--terracotta); }
+.rsvp-button:hover { background: var(--muted-rose); border-color: var(--muted-rose); }
 
 
 .hero-button-grid .rsvp-secondary-btn {
@@ -387,7 +388,7 @@ h1, h2, h3, h4 {
   text-transform: uppercase;
   transition: background 0.25s, color 0.25s;
 }
-.rsvp-secondary-btn:hover { background: var(--oxblood); border-color: var(--oxblood); color: var(--paper); }
+.rsvp-secondary-btn:hover { background: var(--chocolate); border-color: var(--chocolate); color: var(--paper); }
 
 /* The plate — the photograph, framed and captioned */
 .hero-plate {
@@ -452,7 +453,7 @@ h1, h2, h3, h4 {
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--terracotta);
+  color: var(--muted-rose);
 }
 .couple-name-main {
   font-family: var(--display);
@@ -474,7 +475,7 @@ h1, h2, h3, h4 {
   font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0.1em;
-  color: var(--terracotta);
+  color: var(--muted-rose);
 }
 .couple-facts { list-style: none; display: grid; gap: 0.55rem; }
 .couple-fact {
@@ -609,7 +610,7 @@ h1, h2, h3, h4 {
   font-size: 0.66rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--terracotta);
+  color: var(--muted-rose);
   opacity: 0;
   transition: opacity 0.8s ease;
 }
@@ -649,7 +650,7 @@ h1, h2, h3, h4 {
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
-.tl-part.evening { background: var(--oxblood); margin-top: 2.4rem; }
+.tl-part.evening { background: var(--chocolate); margin-top: 2.4rem; }
 .tl-part-time { letter-spacing: 0.1em; opacity: 0.8; }
 
 .tl-moment {
@@ -714,7 +715,7 @@ h1, h2, h3, h4 {
 
 .swatch-strip {
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 0.5rem;
 }
 .swatch-dot {
@@ -742,7 +743,7 @@ h1, h2, h3, h4 {
 .dresscode-avoid {
   margin-top: 1rem;
   font-style: italic;
-  color: var(--terracotta);
+  color: var(--muted-rose);
 }
 
 /* ═══════════════════════════════════════════════
@@ -919,7 +920,7 @@ body.map-zoom-open #nav { opacity: 0; pointer-events: none; }
   text-transform: uppercase;
   transition: background 0.25s, color 0.25s;
 }
-.btn-map:hover { background: var(--oxblood); border-color: var(--oxblood); color: var(--paper); }
+.btn-map:hover { background: var(--chocolate); border-color: var(--chocolate); color: var(--paper); }
 
 /* ═══════════════════════════════════════════════
    RSVP — the envelope
@@ -969,9 +970,9 @@ body.map-zoom-open #nav { opacity: 0; pointer-events: none; }
   transform: translate(-50%, -50%);
   width: 52px; height: 52px;
   border-radius: 50%;
-  background: var(--oxblood);
+  background: var(--chocolate);
   display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 2px 10px rgba(92,36,30,0.35);
+  box-shadow: 0 2px 10px rgba(96, 66, 52,0.35);
   z-index: 4;
   transition: opacity 0.25s ease 0.15s, transform 0.25s ease 0.15s;
 }
@@ -992,7 +993,7 @@ body.map-zoom-open #nav { opacity: 0; pointer-events: none; }
   top: -1px; left: -1px; right: -1px;
   height: 58%;
   clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
-  background: var(--clay);
+  background: var(--rose);
   transform-origin: top center;
   transform-style: preserve-3d;
   transition: transform 0.72s cubic-bezier(0.4, 0, 0.2, 1);
@@ -1025,7 +1026,7 @@ body.map-zoom-open #nav { opacity: 0; pointer-events: none; }
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--terracotta);
+  color: var(--muted-rose);
 }
 .env-success {
   margin-top: 1.6rem;
@@ -1136,7 +1137,7 @@ form { display: grid; gap: 1.4rem; }
 .form-group textarea::placeholder { color: #8a857a; font-style: italic; }
 .form-group input:focus,
 .form-group select:focus,
-.form-group textarea:focus { border-color: var(--terracotta); }
+.form-group textarea:focus { border-color: var(--muted-rose); }
 .form-group select {
   cursor: pointer;
   padding-right: 1.6rem;
@@ -1210,10 +1211,10 @@ form { display: grid; gap: 1.4rem; }
 }
 .session-option input[type="radio"]:checked + .session-label { font-weight: 500; }
 .session-option input[type="radio"]:focus-visible + .session-label {
-  outline: 2px solid var(--terracotta);
+  outline: 2px solid var(--muted-rose);
   outline-offset: 3px;
 }
-.session-label:hover::before { border-color: var(--terracotta); }
+.session-label:hover::before { border-color: var(--muted-rose); }
 
 /* Validation */
 .field-error {
@@ -1280,7 +1281,7 @@ form { display: grid; gap: 1.4rem; }
   cursor: pointer;
   transition: background 0.25s, border-color 0.25s;
 }
-.btn-submit:hover { background: var(--terracotta); border-color: var(--terracotta); }
+.btn-submit:hover { background: var(--muted-rose); border-color: var(--muted-rose); }
 .btn-submit:disabled { opacity: 0.6; cursor: default; }
 
 /* Success (in-paper fallback) */
@@ -1313,7 +1314,7 @@ form { display: grid; gap: 1.4rem; }
   line-height: 1.15;
   color: var(--ink);
 }
-.footer-names .footer-amp { color: var(--terracotta); }
+.footer-names .footer-amp { color: var(--muted-rose); }
 .footer-date {
   margin-top: 0.5rem;
   font-family: var(--label);
@@ -1345,8 +1346,8 @@ form { display: grid; gap: 1.4rem; }
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 .footer-contact-email a:hover {
-  color: var(--oxblood);
-  border-color: var(--oxblood);
+  color: var(--chocolate);
+  border-color: var(--chocolate);
 }
 .footer-contact-note {
   max-width: 34rem;
@@ -1384,11 +1385,11 @@ form { display: grid; gap: 1.4rem; }
     background: none;
     color: var(--ink) !important;
     border: 0;
-    border-left: 2px solid var(--terracotta);
+    border-left: 2px solid var(--muted-rose);
     border-radius: 0;
     padding: 0 0 0 0.7rem;
   }
-  .nav-links .nav-rsvp-cta a:hover { background: none; color: var(--oxblood) !important; }
+  .nav-links .nav-rsvp-cta a:hover { background: none; color: var(--chocolate) !important; }
   .nav-lang-item {
     display: flex;
     align-items: center;
@@ -1410,7 +1411,7 @@ form { display: grid; gap: 1.4rem; }
   body { font-size: 1.06rem; }
   .couple-flipper { min-height: 400px; }
   .journey-deck-area { gap: 0.3rem; }
-  .swatch-strip { grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+  .swatch-strip { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
   .swatch-name { font-size: 0.58rem; letter-spacing: 0.05em; }
 }
 
