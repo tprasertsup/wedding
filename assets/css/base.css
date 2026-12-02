@@ -9,14 +9,10 @@
 
 :root {
   /* Dress-code palette, straight off the card */
-  --clay:       #e0a08c;
   --muted-rose: #a47c7e;
-  --apricot:    #f5c79b;
-  --oat:        #dccdb4;
-  --meadow:     #9cb584;
+  --apricot:    #d0b7a3;
   --forest:     #294537;
   --chocolate:  #604234;
-  --lilac:      #cfc1ee;
 
   /* Paper & ink */
   --paper:      #f7f3eb;
@@ -138,7 +134,7 @@ main {
   top: 0; bottom: 0;
   left: clamp(1.2rem, 3.5vw, 1.8rem);
   width: 1px;
-  background: var(--clay);
+  background: var(--muted-rose);
 }
 .card-title {
   font-family: var(--display);
@@ -317,7 +313,7 @@ main {
   text-transform: uppercase;
   color: var(--ink-2);
   text-decoration: none;
-  border-bottom: 1px solid var(--clay);
+  border-bottom: 1px solid var(--muted-rose);
   padding-bottom: 2px;
 }
 .link-back:hover { color: var(--ink); border-bottom-color: var(--ink); }

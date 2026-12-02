@@ -6,7 +6,7 @@
 
 /* ── The note about having no registry ──────── */
 .registry-note {
-  border-left: 2px solid var(--clay);
+  border-left: 2px solid var(--muted-rose);
   background: var(--paper-2);
   padding: 0.9rem 1.1rem;
   font-size: 1rem;
