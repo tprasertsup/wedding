@@ -20,6 +20,10 @@ window.WEDDING_TRANSLATIONS = {
       'photos.back.portal':    '← Back to guest portal',
       'photos.error.title':    'Something went wrong',
       'photos.error.msg':      'Could not upload your photos. Please check your connection and try again.',
+      'photos.err.type':        'Unsupported photo type',
+      'photos.err.size':        'Too large (max {n} MB)',
+      'photos.uploading.n':     'Uploading photo {i} of {n}…',
+      'footer.line':            'Add LINE Official',
       'photos.retry':          'Try Again'
     },
     th: {
@@ -42,6 +46,10 @@ window.WEDDING_TRANSLATIONS = {
       'photos.back.portal':    '← กลับหน้าหลัก',
       'photos.error.title':    'เกิดข้อผิดพลาด',
       'photos.error.msg':      'ไม่สามารถอัปโหลดรูปได้ กรุณาตรวจสอบการเชื่อมต่อและลองใหม่',
+      'photos.err.type':        'ไม่รองรับไฟล์ประเภทนี้',
+      'photos.err.size':        'ไฟล์ใหญ่เกินไป (ไม่เกิน {n} MB)',
+      'photos.uploading.n':     'กำลังอัปโหลดรูปที่ {i} จาก {n}…',
+      'footer.line':            'แอด LINE Official',
       'photos.retry':          'ลองอีกครั้ง'
     }
   };

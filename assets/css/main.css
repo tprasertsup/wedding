@@ -225,6 +225,10 @@ h1, h2, h3, h4 {
   color: var(--paper) !important;
 }
 
+/* LINE Official account */
+.line-icon { width: 1.05em; height: 1.05em; flex: none; color: #06c755; }
+.nav-links .nav-line a { display: inline-flex; align-items: center; gap: 0.35rem; }
+
 /* Hamburger */
 .nav-toggle {
   display: none;
@@ -242,7 +246,6 @@ h1, h2, h3, h4 {
 }
 
 /* Language toggle */
-.nav-lang-item { display: none; } /* shown only in the mobile dropdown */
 .lang-btn {
   background: none;
   border: none;
@@ -385,6 +388,9 @@ h1, h2, h3, h4 {
   transition: background 0.25s, color 0.25s;
 }
 .rsvp-secondary-btn:hover { background: var(--chocolate); border-color: var(--chocolate); color: var(--paper); }
+
+.hero-line-btn { gap: 0.55rem; }
+.hero-line-btn .line-icon { font-size: 1.2rem; }
 
 /* The plate — the photograph, framed and captioned */
 .hero-plate {
@@ -1345,6 +1351,30 @@ form { display: grid; gap: 1.4rem; }
   color: var(--chocolate);
   border-color: var(--chocolate);
 }
+.footer-contact-line { margin-top: 1.1rem; }
+.btn-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--label);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  text-decoration: none;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  padding: 0.55rem 1.1rem;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.btn-line .line-icon { font-size: 1.15rem; }
+.btn-line:hover { background: var(--ink); color: var(--paper); }
+.footer-line-note {
+  margin-top: 0.55rem;
+  font-size: 0.92rem;
+  font-style: italic;
+  color: var(--ink-2);
+}
 .footer-contact-note {
   max-width: 34rem;
   margin: 0.9rem auto 0;
@@ -1386,15 +1416,18 @@ form { display: grid; gap: 1.4rem; }
     padding: 0 0 0 0.7rem;
   }
   .nav-links .nav-rsvp-cta a:hover { background: none; color: var(--chocolate) !important; }
-  .nav-lang-item {
+/* The language switch sits in the bar, beside the menu button, so a
+     guest who lands in the wrong language can see it straight away */
+  .lang-switcher {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding-top: 1rem;
-    border-top: 1px solid var(--rule-soft);
-    width: 100%;
+    order: 2;
+    margin-left: auto;
+    margin-right: 1.1rem;
   }
-  .lang-switcher { display: none; }
+  .lang-switcher .lang-btn { font-size: 0.82rem; padding: 4px 0; }
+  .nav-toggle { order: 3; }
 
   .couple-grid { grid-template-columns: 1fr; gap: 1.3rem; }
   .form-row { grid-template-columns: 1fr; }
@@ -1447,6 +1480,7 @@ body.lang-th .env-success-title,
 body.lang-th .success-title-rsvp,
 body.lang-th .footer-tagline,
 body.lang-th .footer-contact-note,
+body.lang-th .footer-line-note,
 body.lang-th .date {
   font-family: 'Noto Serif Thai', var(--body);
   letter-spacing: 0;
@@ -1466,6 +1500,7 @@ body.lang-th .countdown-label,
 body.lang-th .map-switch-btn,
 body.lang-th .map-caption,
 body.lang-th .footer-contact-label,
+body.lang-th .btn-line,
 body.lang-th .footer-date {
   font-family: 'Noto Serif Thai', var(--label);
   letter-spacing: 0.04em;

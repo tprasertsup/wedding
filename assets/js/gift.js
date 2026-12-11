@@ -9,6 +9,13 @@
   };
   var T = window.WEDDING_TRANSLATIONS || {};
 
+  var currentLang = (function () {
+    // ?lang=th or ?lang=en in a shared link wins over the saved choice
+    var q = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+    if (q === 'th' || q === 'en') return q;
+    return localStorage.getItem('wedding-lang') || 'en';
+  })();
+
   var currentLang = localStorage.getItem('wedding-lang') || 'en';
 
   function setLang(lang) {
@@ -28,16 +35,67 @@
     document.documentElement.lang = lang === 'th' ? 'th' : 'en';
   }
 
+  // Show a translated message in an element, and keep it translated when
+  // the guest switches language afterwards
+  function setMessage(id, key) {
+    var el = document.getElementById(id);
+    el.setAttribute('data-i18n', key);
+    if (T[currentLang] && T[currentLang][key] !== undefined) el.innerHTML = T[currentLang][key];
+    return el;
+  }
+
+
   /* ── State helpers ─────────────────────────────────────────────────── */
   var prevState   = 'state-choose';
   var lastFormState = 'state-pp-form';
   var selectedSlipFile = null;
 
-  function showState(id) {
+  /* Shareable steps — each one has its own link:
+   *   /guest/gift/#promptpay        PromptPay QR
+   *   /guest/gift/#promptpay-slip   slip form, for after the transfer
+   *   /guest/gift/#venmo            Venmo QR
+   * (/guest/gift/promptpay/, /promptpay/slip/ and /venmo/ forward to these.)
+   */
+  var ROUTES = {
+    'promptpay':      'state-pp-qr',
+    'promptpay-slip': 'state-pp-form',
+    'venmo':          'state-venmo-qr'
+  };
+
+  function routeForState(id) {
+    if (id === 'state-choose') return '';
+    for (var hash in ROUTES) { if (ROUTES[hash] === id) return hash; }
+    return null; // uploading / success / error have no link of their own
+  }
+
+  function stateForHash() {
+    var hash = window.location.hash.replace(/^#/, '').toLowerCase();
+    return ROUTES[hash] || 'state-choose';
+  }
+
+  function renderState(id) {
     document.querySelectorAll('.state').forEach(function(s) { s.classList.remove('active'); });
     document.getElementById(id).classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
+
+  function showState(id) {
+    renderState(id);
+    var route = routeForState(id);
+    if (route === null || stateForHash() === id) return;
+    history.pushState(null, '', window.location.pathname + window.location.search + (route ? '#' + route : ''));
+  }
+
+  // Browser back/forward, or a hash typed into the address bar
+  function syncStateFromUrl() {
+    var id = stateForHash();
+    var active = document.querySelector('.state.active');
+    // Don't pull the guest out of an upload that is still in flight
+    if (active && active.id === 'state-uploading') return;
+    if (!active || active.id !== id) renderState(id);
+  }
+  window.addEventListener('popstate', syncStateFromUrl);
+  window.addEventListener('hashchange', syncStateFromUrl);
 
   function goBack() { showState(prevState); }
 
@@ -78,11 +136,10 @@
     var maxBytes = CONFIG.MAX_SLIP_SIZE_MB * 1048576;
 
     if (allowed.indexOf(file.type) === -1) {
-      alert('Please upload a JPEG, PNG, WebP, or PDF file.');
-      return;
+      setMessage('slip-err', 'gift.slip.err.type').style.display = 'block';      return;
     }
     if (file.size > maxBytes) {
-      alert('File is too large. Maximum size is ' + CONFIG.MAX_SLIP_SIZE_MB + ' MB.');
+      setMessage('slip-err', 'gift.slip.err.size').style.display = 'block';
       return;
     }
 
@@ -99,7 +156,7 @@
   /* ── Submit slip (PromptPay) ───────────────────────────────────────── */
   function submitSlip() {
     if (!selectedSlipFile) {
-      document.getElementById('slip-err').style.display = 'block';
+      setMessage('slip-err', 'gift.slip.err').style.display = 'block';
       return;
     }
 
@@ -138,20 +195,19 @@
           showState('state-success');
         } else {
           btn.disabled = false;
-          document.getElementById('error-msg').textContent = data.error || 'Server error. Please try again.';
+          setMessage('error-msg', 'gift.error.server');
           showState('state-error');
         }
       })
       .catch(function() {
         btn.disabled = false;
-        document.getElementById('error-msg').textContent =
-          'Could not reach the server. Please check your connection and try again.';
+        setMessage('error-msg', 'gift.error.msg');
         showState('state-error');
       });
     };
     reader.onerror = function() {
       btn.disabled = false;
-      document.getElementById('error-msg').textContent = 'Could not read the file. Please try again.';
+      setMessage('error-msg', 'gift.error.read');
       showState('state-error');
     };
     reader.readAsDataURL(selectedSlipFile);
@@ -207,6 +263,7 @@
 
   /* ── Init ─────────────────────────────────────────────────────────── */
   setLang(currentLang);
+  syncStateFromUrl(); // open straight on the step named in the link
 
   loadQrImage('pp-qr-img',    'pp-qr-placeholder',    CONFIG.PROMPTPAY_QR_URL, 'pp-download-btn');
   loadQrImage('venmo-qr-img', 'venmo-qr-placeholder', CONFIG.VENMO_QR_URL,     'venmo-download-btn');

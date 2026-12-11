@@ -43,12 +43,8 @@
         <li><a href="#program"   onclick="closeNav()" data-i18n="nav.program">Program</a></li>
         <li><a href="#dresscode" onclick="closeNav()" data-i18n="nav.dresscode">Dress Code</a></li>
         <li><a href="#venue"     onclick="closeNav()" data-i18n="nav.venue">Venue</a></li>
+        <li class="nav-line"><a href="https://lin.ee/Sw0ALEx" target="_blank" rel="noopener" onclick="closeNav()" aria-label="Add our LINE Official account"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11.1c0 4 3.6 7.4 8.4 8 .6.1 1.3.4 1.5.9.2.4.1 1.1.1 1.5l-.1.9c0 .3-.2 1 .9.6 1.1-.5 5.8-3.4 7.9-5.9 1.5-1.6 2.2-3.2 2.2-5C22 6.6 17.5 3 12 3z"/></svg><span>LINE Official</span></a></li>
         <li class="nav-rsvp-cta"><a href="#rsvp" onclick="closeNav()" data-i18n="nav.rsvp">RSVP</a></li>
-        <li class="nav-lang-item">
-          <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
-          <span class="lang-sep">|</span>
-          <button class="lang-btn" data-lang="th" onclick="setLang('th')">ไทย</button>
-        </li>
       </ul>
       <div class="lang-switcher">
         <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
@@ -98,6 +94,9 @@
     </div>
 
     <div class="hero-button-grid">
+      <a href="#rsvp" class="rsvp-button fade-line" style="animation-delay: 2.5s;" data-i18n="hero.cta">
+        RSVP Now
+      </a>
       <a 
         href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Nine+%26+Tom+Wedding&dates=20270711T110000Z/20270711T140000Z&details=Join+us+for+our+wedding+celebration!&location=Le+Pasiri,+Nonthaburi,+Thailand" 
         target="_blank" 
@@ -107,10 +106,10 @@
         >
         Add to Google Calendar
       </a>
-      <a href="#rsvp" class="rsvp-button fade-line" style="animation-delay: 2.5s;" data-i18n="hero.cta">
-        RSVP Now
-      </a>
     </div>
+    <a href="https://lin.ee/Sw0ALEx" target="_blank" rel="noopener" class="rsvp-secondary-btn hero-line-btn fade-line" style="animation-delay: 2.5s;">
+      <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11.1c0 4 3.6 7.4 8.4 8 .6.1 1.3.4 1.5.9.2.4.1 1.1.1 1.5l-.1.9c0 .3-.2 1 .9.6 1.1-.5 5.8-3.4 7.9-5.9 1.5-1.6 2.2-3.2 2.2-5C22 6.6 17.5 3 12 3z"/></svg><span data-i18n="hero.line">Add LINE Official</span>
+    </a>
 
     <figure class="hero-plate fade-line" style="animation-delay: 2.8s;">
       <img src="images/hero-couple.jpg" alt="Nine and Tom" />
@@ -605,6 +604,10 @@
       <p class="footer-contact-email">
         <a href="mailto:nineandtom@gmail.com">nineandtom@gmail.com</a>
       </p>
+      <p class="footer-contact-line">
+        <a class="btn-line" href="https://lin.ee/Sw0ALEx" target="_blank" rel="noopener"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11.1c0 4 3.6 7.4 8.4 8 .6.1 1.3.4 1.5.9.2.4.1 1.1.1 1.5l-.1.9c0 .3-.2 1 .9.6 1.1-.5 5.8-3.4 7.9-5.9 1.5-1.6 2.2-3.2 2.2-5C22 6.6 17.5 3 12 3z"/></svg><span data-i18n="footer.line">Add our LINE Official</span></a>
+      </p>
+      <p class="footer-line-note" data-i18n="footer.line.note">for updates and reminders about the day</p>
       <p class="footer-contact-note" data-i18n="footer.contact.note">You can also ask Nine, Tom, or any of our family members directly.</p>
     </div>
 

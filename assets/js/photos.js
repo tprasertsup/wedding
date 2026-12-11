@@ -10,8 +10,13 @@
   };
   var T = window.WEDDING_TRANSLATIONS || {};
 
-  var currentLang = localStorage.getItem('wedding-lang') || 'en';
-
+  let currentLang = (function () {
+    // ?lang=th or ?lang=en in a shared link wins over the saved choice
+    var q = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+    if (q === 'th' || q === 'en') return q;
+    return localStorage.getItem('wedding-lang') || 'en';
+  })();
+  
   function setLang(lang) {
     currentLang = lang;
     localStorage.setItem('wedding-lang', lang);
@@ -94,12 +99,16 @@
     return ALLOWED_PHOTO_MIMES.indexOf(mime) !== -1 ? mime : '';
   }
 
+  function tr(key, fallback) {
+    return (T[currentLang] && T[currentLang][key] !== undefined) ? T[currentLang][key] : fallback;
+  }
+
   function getPhotoValidation(file) {
     if (!inferPhotoMime(file)) {
-      return { ok: false, message: 'Unsupported photo type' };
+      return { ok: false, message: tr('photos.err.type', 'Unsupported photo type') };
     }
     if (file.size > CONFIG.MAX_SIZE_MB * 1048576) {
-      return { ok: false, message: 'Too large (max ' + CONFIG.MAX_SIZE_MB + ' MB)' };
+      return { ok: false, message: tr('photos.err.size', 'Too large (max {n} MB)').replace('{n}', CONFIG.MAX_SIZE_MB) };
     }
     return { ok: true, message: '✓' };
   }
@@ -304,7 +313,7 @@
     for (var i = 0; i < validFiles.length; i++) {
       var file = validFiles[i];
       document.getElementById('uploading-text').textContent =
-        'Uploading photo ' + (i + 1) + ' of ' + total + '…';
+        tr('photos.uploading.n', 'Uploading photo {i} of {n}…').replace('{i}', i + 1).replace('{n}', total);
 
       try {
         var result = await resizeImage(file);
@@ -337,8 +346,6 @@
     if (uploaded > 0) {
       showState('state-success');
     } else {
-      document.getElementById('error-msg').textContent =
-        'None of the photos could be uploaded. Please check your connection and try again.';
       showState('state-error');
     }
   }

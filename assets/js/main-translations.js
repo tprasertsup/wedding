@@ -67,6 +67,9 @@ window.WEDDING_TRANSLATIONS = {
         'success.msg':"Your RSVP has been received — we're so glad you'll be there.<br>You'll receive an email with a link to update your RSVP any time.<br><br><em>Nine & Tom can't wait to celebrate with you.</em>",
         'footer.tagline':'Celebrating love, family, and a beautiful new beginning',
         'footer.contact.label':'Any questions?',
+        'hero.line':'Add LINE Official',
+        'footer.line':'Add our LINE Official',
+        'footer.line.note':'for updates and reminders about the day',
         'footer.contact.note':'You can also message Nine, Tom, or any of our family members directly',
       },
       th: {
@@ -136,6 +139,9 @@ window.WEDDING_TRANSLATIONS = {
         'success.msg':'ได้รับการยืนยันของคุณแล้ว ดีใจมากเลย 🤍<br>เช็กอีเมลด้วยนะ — เราส่งลิงก์ให้แก้ไขข้อมูลได้ตลอดเวลา<br><br><em>ไนน์ & ทอม รอเจอคุณนะ</em>',
         'footer.tagline':'ฉลองรักและบทใหม่ของชีวิต',
         'footer.contact.label':'มีคำถาม?',
+        'hero.line':'แอด LINE Official',
+        'footer.line':'แอด LINE Official ของเรา',
+        'footer.line.note':'เพื่อรับการแจ้งเตือนและข้อมูลข่าวสารเพิ่มเติม',
         'footer.contact.note':'หรือจะทักหาไนน์ ทอม หรือครอบครัวของเราโดยตรงได้เลย',
       }
     };

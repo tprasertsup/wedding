@@ -25,8 +25,11 @@ window.WEDDING_TRANSLATIONS = {
       'moments.success.love':   'With love, Nine &amp; Tom',
       'moments.another':        'Leave another blessing',
       'moments.back':           '← Back to guest portal',
+      'moments.error.encode':   'Could not prepare your recording. Please try the written note instead.',
+      'moments.error.server':   'We could not save your blessing. Please try again.',
       'moments.error.title':    'Something went wrong',
       'moments.error.msg':      'Could not send your blessing. Please check your connection and try again.',
+      'footer.line':            'Add LINE Official',
       'moments.retry':          'Try Again'
     },
     th: {
@@ -54,8 +57,11 @@ window.WEDDING_TRANSLATIONS = {
       'moments.success.love':   'ด้วยความรัก ไนน์ &amp; ทอม',
       'moments.another':        'ฝากคำอวยพรอีกครั้ง',
       'moments.back':           '← กลับหน้าหลัก',
+      'moments.error.encode':   'เตรียมไฟล์เสียงไม่สำเร็จ ลองเขียนคำอวยพรแทนได้เลย',
+      'moments.error.server':   'บันทึกคำอวยพรไม่สำเร็จ กรุณาลองใหม่อีกครั้ง',
       'moments.error.title':    'เกิดข้อผิดพลาด',
       'moments.error.msg':      'ส่งคำอวยพรไม่สำเร็จ กรุณาตรวจสอบการเชื่อมต่อและลองใหม่อีกครั้ง',
+      'footer.line': 'แอด LINE Official',
       'moments.retry':          'ลองอีกครั้ง'
     }
   };

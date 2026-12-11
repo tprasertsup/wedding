@@ -31,6 +31,11 @@ window.WEDDING_TRANSLATIONS = {
       'gift.success.sub':     "We're so grateful for your generosity. With love, Nine &amp; Tom.",
       'gift.error.title':     'Something went wrong',
       'gift.error.msg':       'Could not send your slip. Please check your connection and try again.',
+      'gift.slip.err.type':   'Please upload a JPEG, PNG, WebP or PDF file.',
+      'gift.slip.err.size':   'That file is too large — the maximum is 10 MB.',
+      'gift.error.server':    'We could not save your slip. Please try again.',
+      'gift.error.read':      'Could not read the file. Please try again.',
+      'footer.line':          'Add LINE Official',
       'gift.retry':           'Try Again',
       'gift.back.portal':     '← Back to guest portal'
     },
@@ -65,6 +70,11 @@ window.WEDDING_TRANSLATIONS = {
       'gift.success.sub':     'ขอบคุณสำหรับน้ำใจที่ดีงามของคุณ ด้วยความรัก ไนน์ &amp; ทอม',
       'gift.error.title':     'เกิดข้อผิดพลาด',
       'gift.error.msg':       'ส่งสลิปไม่สำเร็จ กรุณาตรวจสอบการเชื่อมต่อและลองใหม่อีกครั้ง',
+      'gift.slip.err.type':   'กรุณาอัปโหลดไฟล์ JPEG, PNG, WebP หรือ PDF',
+      'gift.slip.err.size':   'ไฟล์ใหญ่เกินไป ขนาดสูงสุดคือ 10 MB',
+      'gift.error.server':    'บันทึกสลิปไม่สำเร็จ กรุณาลองใหม่อีกครั้ง',
+      'gift.error.read':      'อ่านไฟล์ไม่ได้ กรุณาลองใหม่อีกครั้ง',
+      'footer.line':          'แอดไลน์ Official',
       'gift.retry':           'ลองอีกครั้ง',
       'gift.back.portal':     '← กลับหน้าหลัก'
     }

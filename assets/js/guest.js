@@ -1,6 +1,11 @@
 var T = window.WEDDING_TRANSLATIONS || {};
 
-  var currentLang = localStorage.getItem('wedding-lang') || 'en';
+  var currentLang = (function () {
+    // ?lang=th or ?lang=en in a shared link wins over the saved choice
+    var q = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+    if (q === 'th' || q === 'en') return q;
+    return localStorage.getItem('wedding-lang') || 'en';
+  })();
 
   function setLang(lang) {
     currentLang = lang;

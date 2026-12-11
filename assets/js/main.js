@@ -538,9 +538,13 @@
     }
   const T = window.WEDDING_TRANSLATIONS || {};
 
-    let currentLang = localStorage.getItem('wedding-lang') || 'en';
-
-
+    let currentLang = (function () {
+    // ?lang=th or ?lang=en in a shared link wins over the saved choice
+    var q = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+    if (q === 'th' || q === 'en') return q;
+    return localStorage.getItem('wedding-lang') || 'en';
+  })();
+  
     ['rsvp-name', 'rsvp-email'].forEach((id) => {
       const input = document.getElementById(id);
       input?.addEventListener('input', () => {

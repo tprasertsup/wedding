@@ -4,7 +4,12 @@
   };
   const T = window.WEDDING_TRANSLATIONS || {};
 
-  var currentLang = localStorage.getItem('wedding-lang') || 'en';
+  var currentLang = (function () {
+    // ?lang=th or ?lang=en in a shared link wins over the saved choice
+    var q = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+    if (q === 'th' || q === 'en') return q;
+    return localStorage.getItem('wedding-lang') || 'en';
+  })();
 
   function setLang(lang) {
     currentLang = lang;
@@ -217,7 +222,7 @@
       return postToEndpoint(payload);
     }).catch(function() {
       document.getElementById('btn-submit-voice').disabled = false;
-      showError('Could not encode your recording. Please try the written note instead.');
+      showError('moments.error.encode');
     });
   }
 
@@ -268,18 +273,22 @@
       } else {
         document.getElementById('btn-submit-text').disabled = false;
         document.getElementById('btn-submit-voice').disabled = false;
-        showError(data.error || 'The server returned an error. Please try again.');
+        showError('moments.error.server');
       }
     })
     .catch(function() {
       document.getElementById('btn-submit-text').disabled = false;
       document.getElementById('btn-submit-voice').disabled = false;
-      showError('Could not reach the server. Please check your connection and try again.');
+      showError('moments.error.msg');
     });
   }
 
-  function showError(msg) {
-    if (msg) document.getElementById('error-msg').textContent = msg;
+  // key: a translation key, kept on the element so a language switch
+  // on the error screen still translates it
+  function showError(key) {
+    var el = document.getElementById('error-msg');
+    el.setAttribute('data-i18n', key);
+    if (T[currentLang] && T[currentLang][key] !== undefined) el.innerHTML = T[currentLang][key];
     showState('state-error');
   }
 

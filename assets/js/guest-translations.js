@@ -9,7 +9,8 @@ window.WEDDING_TRANSLATIONS = {
       'portal.c2.title': 'Send a Gift',
       'portal.c2.desc':  'PromptPay or Venmo — thank you so much',
       'portal.c3.title': 'Share Photos',
-      'portal.c3.desc':  'Upload your favorite moments from today'
+      'portal.c3.desc':  'Upload your favorite moments from today',
+      'footer.line': 'Add LINE Official'
     },
     th: {
       'portal.eyebrow':  '11 กรกฎาคม 2570',
@@ -20,6 +21,7 @@ window.WEDDING_TRANSLATIONS = {
       'portal.c2.title': 'ซองแทนใจ',
       'portal.c2.desc':  'PromptPay หรือ Venmo — ขอบคุณมากนะคะ/ครับ',
       'portal.c3.title': 'แชร์รูปภาพ',
-      'portal.c3.desc':  'อัปโหลดรูปที่ชอบจากวันนี้'
+      'portal.c3.desc':  'อัปโหลดรูปที่ชอบจากวันนี้',
+      'footer.line': 'แอด LINE Official'
     }
   };
