@@ -134,6 +134,7 @@
         return;
       }
 
+      clearTimeout(rsvpAutoOpenTimer);
       stage.classList.add('opened');
       env.classList.add('open');
       stage.setAttribute('aria-label', 'Close your invitation');
@@ -142,6 +143,28 @@
         setTimeout(() => reveal.scrollIntoView({ behavior: 'smooth', block: 'start' }), 550);
       }, 760);
     }
+
+    let rsvpAutoOpenTimer;
+    (function () {
+      const stage = document.getElementById('env-stage');
+      if (!stage) return;
+      const startAutoOpenTimer = () => {
+        if (rsvpAutoOpenTimer || stage.classList.contains('opened')) return;
+        rsvpAutoOpenTimer = setTimeout(() => {
+          if (!stage.classList.contains('opened')) openEnvelope();
+        }, 5000);
+      };
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          if (!entries[0].isIntersecting) return;
+          startAutoOpenTimer();
+          observer.disconnect();
+        }, { threshold: 0.25 });
+        observer.observe(stage);
+      } else {
+        startAutoOpenTimer();
+      }
+    })();
 
     /* ── MASTHEAD MARK — hidden while the hero title is on screen ───── */
     (function () {

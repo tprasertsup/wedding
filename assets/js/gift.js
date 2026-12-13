@@ -49,6 +49,7 @@
   var prevState   = 'state-choose';
   var lastFormState = 'state-pp-form';
   var selectedSlipFile = null;
+  var selectedSlipPreviewUrl = null;
 
   /* Shareable steps — each one has its own link:
    *   /guest/gift/#promptpay        PromptPay QR
@@ -117,6 +118,7 @@
 
   function goToSlipForm() {
     showState('state-pp-form');
+    document.getElementById('slip-input').click();
   }
 
   function venmoGiftSent() {
@@ -136,21 +138,46 @@
     var maxBytes = CONFIG.MAX_SLIP_SIZE_MB * 1048576;
 
     if (allowed.indexOf(file.type) === -1) {
-      setMessage('slip-err', 'gift.slip.err.type').style.display = 'block';      return;
+      setMessage('slip-err', 'gift.slip.err.type').style.display = 'block';
+      document.getElementById('slip-input').value = '';
+      return;
     }
     if (file.size > maxBytes) {
       setMessage('slip-err', 'gift.slip.err.size').style.display = 'block';
+      document.getElementById('slip-input').value = '';
       return;
     }
 
     selectedSlipFile = file;
+    if (selectedSlipPreviewUrl) URL.revokeObjectURL(selectedSlipPreviewUrl);
+    selectedSlipPreviewUrl = file.type.indexOf('image/') === 0 ? URL.createObjectURL(file) : null;
     var zone = document.getElementById('slip-drop-zone');
     zone.classList.add('has-file');
     document.getElementById('slip-placeholder').style.display = 'none';
+    document.getElementById('slip-preview').style.display = 'block';
+    var previewImage = document.getElementById('slip-preview-image');
+    previewImage.style.display = selectedSlipPreviewUrl ? 'block' : 'none';
+    previewImage.onerror = function() { previewImage.style.display = 'none'; };
+    if (selectedSlipPreviewUrl) previewImage.src = selectedSlipPreviewUrl;
+    else previewImage.removeAttribute('src');
     var nameEl = document.getElementById('slip-name');
-    nameEl.style.display = 'block';
     nameEl.textContent = file.name + ' (' + (file.size / 1048576).toFixed(1) + ' MB)';
     document.getElementById('slip-err').style.display = 'none';
+  }
+
+  function removeSlipFile(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    selectedSlipFile = null;
+    document.getElementById('slip-input').value = '';
+    document.getElementById('slip-drop-zone').classList.remove('has-file');
+    document.getElementById('slip-preview').style.display = 'none';
+    document.getElementById('slip-placeholder').style.display = 'block';
+    document.getElementById('slip-preview-image').removeAttribute('src');
+    if (selectedSlipPreviewUrl) {
+      URL.revokeObjectURL(selectedSlipPreviewUrl);
+      selectedSlipPreviewUrl = null;
+    }
   }
 
   /* ── Submit slip (PromptPay) ───────────────────────────────────────── */

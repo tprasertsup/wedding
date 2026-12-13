@@ -117,13 +117,17 @@
     </div>
     <div class="form-group">
       <label data-i18n="gift.slip.label">Transfer Slip *</label>
-      <div class="slip-upload-area" id="slip-drop-zone" onclick="document.getElementById('slip-input').click()" role="button" tabindex="0" aria-label="Click to upload transfer slip">
+      <div class="slip-upload-area" id="slip-drop-zone" onclick="if(event.target.id !== 'slip-input') document.getElementById('slip-input').click()" role="button" tabindex="0" aria-label="Click to upload transfer slip">
         <input type="file" id="slip-input" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf" onchange="handleSlipFile(this.files[0])">
         <div id="slip-placeholder">
           <div class="slip-icon">📎</div>
           <div class="slip-hint" data-i18n="gift.slip.hint">Tap to upload — JPEG, PNG, WebP or PDF · Max 10 MB</div>
         </div>
-        <div class="slip-name" id="slip-name" style="display:none"></div>
+        <div class="slip-preview" id="slip-preview" style="display:none">
+          <img id="slip-preview-image" alt="Selected transfer slip preview" style="display:none">
+          <div class="slip-name" id="slip-name"></div>
+          <button type="button" class="slip-remove" onclick="removeSlipFile(event)" data-i18n="gift.slip.remove">Remove image</button>
+        </div>
         <div class="slip-required-err" id="slip-err" data-i18n="gift.slip.err">Please upload your transfer slip.</div>
       </div>
     </div>

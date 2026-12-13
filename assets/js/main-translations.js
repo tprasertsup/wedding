@@ -2,7 +2,7 @@
 window.WEDDING_TRANSLATIONS = {
       en: {
         'nav.story':'Our Story','nav.program':'Program','nav.dresscode':'Dress Code','nav.venue':'Venue','nav.rsvp':'RSVP',
-        'hero.eyebrow':'Kindly join us for the wedding of','hero.date':'July 11, 2027','hero.add_to_calendar': 'Add to Google Calendar', 'hero.cta':'RSVP Now','hero.scroll':'Scroll to explore ↓',
+        'hero.eyebrow':'Kindly join us for the wedding of','hero.date':'Sunday, July 11, 2027','hero.add_to_calendar': 'Add to Google Calendar', 'hero.cta':'RSVP Now','hero.scroll':'Scroll to explore ↓',
         'cd.days':'Days','cd.hours':'Hours','cd.mins':'Minutes','cd.secs':'Seconds',
         'kick.couple':'Our story','kick.journey':'From the album','kick.program':'How the day runs',
         'kick.dress':'What to wear','kick.venue':'Getting there','kick.rsvp':'Kindly respond by 1 June 2027',
@@ -19,7 +19,7 @@ window.WEDDING_TRANSLATIONS = {
         'about.groom.f3':'Very easy-going about most things in life. His Instagram feed, however, is a strictly moderated space.',
         'about.groom.f4':'High school tennis. College badminton. Now plays less. Somehow still stronger than he has any right to be.',
         'journey.title':'Our Journey','journey.subtitle':'Moments from the adventure that led us here','journey.hint':'← swipe →',
-        'program.title':'The Celebration','program.subtitle':'A day of love, tradition, and joy',
+        'program.title':'The Celebration','program.subtitle':'Sunday, July 11, 2027 · Le Pasiri, Nonthaburi',
         'program.afternoon':'Afternoon','program.evening':'Evening',
         'program.m1.title':'Khan Maak Procession','program.m1.desc':'The groom leads a joyful, music-filled procession bearing ceremonial gifts to the bride\'s family. At the door, her friends block the way with playful gate games before letting him through.',
         'program.m2.title':'Tea Ceremony','program.m2.desc':'Nine and Tom kneel before their families, offering tea as a gesture of deep honor and gratitude to the elders who raised them.',
@@ -74,7 +74,7 @@ window.WEDDING_TRANSLATIONS = {
       },
       th: {
         'nav.story':'เรื่องราวของเรา','nav.program':'กำหนดการ','nav.dresscode':'การแต่งกาย','nav.venue':'สถานที่จัดงาน','nav.rsvp':'ยืนยันการเข้าร่วม',
-        'hero.eyebrow':'ขอเชิญร่วมเฉลิมฉลองวันแต่งงานของ','hero.date':'11 กรกฎาคม พ.ศ. 2570','hero.add_to_calendar':'เพิ่มลง Google Calendar','hero.cta':'ยืนยันการเข้าร่วม','hero.scroll':'เลื่อนดูเพิ่มเติม ↓',
+        'hero.eyebrow':'ขอเชิญร่วมเฉลิมฉลองวันแต่งงานของ','hero.date':'วันอาทิตย์ที่ 11 กรกฎาคม พ.ศ. 2570','hero.add_to_calendar':'เพิ่มลง Google Calendar','hero.cta':'ยืนยันการเข้าร่วม','hero.scroll':'เลื่อนดูเพิ่มเติม ↓',
         'cd.days':'วัน','cd.hours':'ชั่วโมง','cd.mins':'นาที','cd.secs':'วินาที',
         'kick.couple':'เรื่องราวของเรา','kick.journey':'จากอัลบั้มของเรา','kick.program':'ลำดับงานในวันนั้น',
         'kick.dress':'แต่งตัวอย่างไรดี','kick.venue':'การเดินทาง','kick.rsvp':'กรุณาตอบรับภายใน 1 มิถุนายน 2570',
@@ -91,7 +91,7 @@ window.WEDDING_TRANSLATIONS = {
         'about.groom.f3':'ใจเย็นและปล่อยวางกับแทบทุกเรื่องในชีวิต ยกเว้นฟีด Instagram ที่บริหารจัดการอย่างเข้มงวดเป็นพิเศษ',
         'about.groom.f4':'มัธยมเล่นเทนนิส มหาลัยเล่นแบดมินตัน ตอนนี้เล่นน้อยลง แต่ก็ยังแข็งแรงเกินกว่าที่ควรจะเป็นแบบงง ๆ',
         'journey.title':'เส้นทางของเรา','journey.subtitle':'ช่วงเวลาพิเศษที่พาเรามาถึงวันนี้','journey.hint':'← ปัด →',
-        'program.title':'กำหนดการ','program.subtitle':'วันที่เต็มไปด้วยความรัก ประเพณี และความสุข',
+        'program.title':'กำหนดการ','program.subtitle':'วันอาทิตย์ที่ 11 กรกฎาคม 2570 · เลอ ปาสิริ นนทบุรี',
         'program.afternoon':'บ่าย','program.evening':'เย็น',
         'program.m1.title':'ขบวนขันหมาก','program.m1.desc':'เจ้าบ่าวนำขบวนแห่ที่สนุกสนานพร้อมเสียงดนตรีและของมงคลไปยังครอบครัวเจ้าสาว และต้องผ่านด่านสนุก ๆ ที่เพื่อนเจ้าสาวตั้งไว้หน้าประตูก่อนจะได้เข้าไป',
         'program.m2.title':'พิธียกน้ำชา','program.m2.desc':'ไนน์และทอมนั่งคุกเข่าต่อหน้าครอบครัว ยกน้ำชาเพื่อแสดงความเคารพและความกตัญญูจากใจต่อผู้ใหญ่ที่เลี้ยงดูเรามา',

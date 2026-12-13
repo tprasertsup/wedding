@@ -98,6 +98,23 @@
   color: var(--forest);
   margin-top: 0.4rem;
 }
+.slip-preview img {
+  display: block;
+  max-width: 100%;
+  max-height: 320px;
+  margin: 0 auto 0.8rem;
+  object-fit: contain;
+}
+.slip-remove {
+  margin-top: 0.8rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  cursor: pointer;
+}
+.slip-remove:hover { border-color: var(--muted-rose); color: var(--ink); }
 
 /* ── Responsive ─────────────────────────────── */
 @media (max-width: 600px) {
@@ -109,4 +126,5 @@
 body.lang-th .registry-note,
 body.lang-th .slip-hint,
 body.lang-th .slip-name,
+body.lang-th .slip-remove,
 body.lang-th .btn-method { font-family: 'Noto Serif Thai', var(--body); letter-spacing: 0.02em; }
