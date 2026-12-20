@@ -10,10 +10,10 @@ firming up, or that we have decided deliberately **not** to put on the site.
 
 | Where | What it says |
 |---|---|
-| Venue → Time | Ceremony from 15:30 · Reception from 18:00 · Ends 21:00 |
+| Venue → Time | Ceremony from 15:30 · Reception from 18:00 · Ends 21:30 |
 | Programme → Afternoon | 15.30 |
 | Programme → Evening | 18.00 (no close time — it lives in the venue block only) |
-| Add to Google Calendar | 18:00–21:00 Bangkok (`20270711T110000Z/20270711T140000Z`) |
+| Add to Google Calendar | 18:00–21:30 Bangkok (`20270711T110000Z/20270711T143000Z`) |
 
 ---
 
@@ -39,10 +39,10 @@ Worth revisiting closer to the day:
 ## Open
 
 - The 15:30 ceremony falls outside the calendar entry, which covers
-  18:00–21:00. Correct if the afternoon is family and close friends only. If
-  every guest is invited to both, the calendar wants either a 15:30–21:00
+  18:00–21:30. Correct if the afternoon is family and close friends only. If
+  every guest is invited to both, the calendar wants either a 15:30–21:30
   span or two separate entries.
-- Whether 21:00 is the venue's hard turn-out or just when our programme
-  ends. The site currently reads as "everyone out at 21:00".
+- Whether 21:30 is the venue's hard turn-out or just when our programme
+  ends. The site currently reads as "everyone out at 21:30".
 - The after party is off the public programme on purpose — it is a smaller
   group, away from the venue. Those guests need telling some other way.
