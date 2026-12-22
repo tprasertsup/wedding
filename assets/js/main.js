@@ -1,5 +1,5 @@
 // ── CONFIG — paste your Apps Script Web App URL here after deploying ──
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz2B9dx1JlUDKu59fKOP2SNd15COt5m5lysFgnGUXNibhpRTLdRG5zacv4XARtTJL7H/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxavupuQ7SliotPeh2Ztci3nxKOPep7nL4MRmF3RB8IPFLW-aNvHSb4_-HeuyN4c6MY/exec';
     // ─────────────────────────────────────────────────────────────────────
 
     /* ── PETALS (only if the page provides a container) ─────────────── */
