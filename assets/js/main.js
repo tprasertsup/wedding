@@ -473,7 +473,7 @@
       const session  = document.querySelector('input[name="session"]:checked');
 
       const nameInvalid = !nameVal;
-      const emailInvalid = !emailVal || !emailInput.checkValidity();
+      const emailInvalid = !!emailVal && !emailInput.checkValidity();
       const sessionInvalid = !session;
 
       nameInput.classList.toggle('input-invalid', nameInvalid);
@@ -498,7 +498,12 @@
       const payload = {
         name:        nameVal,
         email:       emailVal,
-        phone:       ((document.getElementById('rsvp-phone-country')?.value || '+66') + ' ' + (document.getElementById('rsvp-phone')?.value || '').trim()).trim(),
+        phone:       (() => {
+          const localPhone = (document.getElementById('rsvp-phone')?.value || '').trim();
+          if (!localPhone) return '';
+          const countryCode = document.getElementById('rsvp-phone-country')?.value || '+66';
+          return `${countryCode} ${localPhone}`;
+        })(),
         preferredName:(document.getElementById('rsvp-preferred-name')?.value || '').trim(),
         lineId:      (document.getElementById('rsvp-lineid')?.value || '').trim(),
         session:     session.value,
@@ -519,6 +524,19 @@
         const data = await res.json();
 
         if (data.success) {
+          if (data.emailSent === false) {
+            alert('Your RSVP was saved, but the confirmation email could not be sent. Please contact Nine & Tom and keep this browser page open.');
+          }
+          const successSub = document.getElementById('env-success-sub');
+          if (successSub && data.emailSent !== true) {
+            successSub.textContent = data.emailSent === false
+              ? (currentLang === 'th'
+                  ? 'บันทึก RSVP ของคุณแล้วแต่ส่งอีเมลยืนยันไม่สำเร็จ กรุณาติดต่อไนน์หรือทอม'
+                  : 'Your RSVP is saved, but the confirmation email could not be sent. Please contact Nine or Tom.')
+              : (currentLang === 'th'
+                  ? 'บันทึก RSVP ของคุณแล้ว ไนน์ & ทอม ไม่ได้ส่งอีเมลเพราะไม่ได้ระบุอีเมล'
+                  : 'Your RSVP is saved. Nine & Tom will celebrate with you — no email was sent because none was provided.');
+          }
           // 1) fade the form out
           form.style.opacity = '0';
           form.style.transition = 'opacity 0.4s ease';

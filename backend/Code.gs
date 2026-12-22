@@ -78,13 +78,21 @@ function doPost(e) {
 // --------------- RSVP Operations ---------------
 
 function createRSVP(data) {
-  if (!data.name || !data.email || !data.session) {
-    return jsonOut({ error: 'Name, email and session are required.' }, 400);
+  if (!data.name || !data.session) {
+    return jsonOut({ error: 'Name and session are required.' }, 400);
   }
 
-  const email = data.email.trim().toLowerCase();
+  const validSessions = ['afternoon', 'evening', 'both', 'unable'];
+  if (validSessions.indexOf(data.session) === -1) {
+    return jsonOut({ error: 'Invalid session.' }, 400);
+  }
 
-  if (findRowByEmail(email)) {
+  const email = (data.email || '').trim().toLowerCase();
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return jsonOut({ error: 'Please enter a valid email address.' }, 400);
+  }
+
+  if (email && findRowByEmail(email)) {
     return jsonOut({
       error: 'This email has already been registered. Check your inbox for your personal edit link.',
       alreadyExists: true
@@ -115,14 +123,32 @@ function createRSVP(data) {
     lang          // P: lang
   ]);
 
-  sendEditEmail(email, data.name.trim(), token, lang);
+  let emailSent = null;
+  if (email) {
+    emailSent = true;
+    try {
+      sendEditEmail(email, data.name.trim(), token, lang);
+    } catch (err) {
+      emailSent = false;
+      console.error('RSVP confirmation email failed for ' + email + ': ' + err.message);
+    }
+  }
   rebuildGuestLists();
 
-  return jsonOut({ success: true });
+  return jsonOut({
+    success: true,
+    emailSent: emailSent
+  });
 }
 
 function updateRSVP(data) {
   if (!data.token) return jsonOut({ error: 'Token required.' }, 400);
+  if (data.session) {
+    const validSessions = ['afternoon', 'evening', 'both', 'unable'];
+    if (validSessions.indexOf(data.session) === -1) {
+      return jsonOut({ error: 'Invalid session.' }, 400);
+    }
+  }
 
   if (new Date() > RSVP_DEADLINE) {
     return jsonOut({ error: 'The RSVP deadline has passed. Please contact Nine & Tom directly.' }, 403);
@@ -203,7 +229,8 @@ function findRowByEmail(email) {
   const sheet = getSheet();
   const data = sheet.getDataRange().getValues();
   for (let i = 1; i < data.length; i++) {
-    if (data[i][3] === email && data[i][13] === 'active') {
+    const rowEmail = (data[i][3] || '').toString().trim().toLowerCase();
+    if (rowEmail === email && data[i][13] === 'active') {
       return { rowIndex: i + 1, data: data[i] };
     }
   }
@@ -218,6 +245,7 @@ function sendEditEmail(email, name, token, lang) {
   const editUrl = `${WEBSITE_URL}/edit.html?token=${token}`;
 
   const isThai = (lang === 'th');
+  const safeName = escapeHtml_(name);
 
   const subject = isThai
     ? 'ยืนยัน RSVP งานแต่งงานไนน์ & ทอม — 11 กรกฎาคม 2570'
@@ -230,7 +258,7 @@ function sendEditEmail(email, name, token, lang) {
       <p style="color:#565d54;font-size:13px;letter-spacing:2px;margin:6px 0 0;">11 กรกฎาคม 2570</p>
     </div>
     <div style="padding:40px;">
-      <p style="color:#202b25;font-size:16px;">${name}! 🌸</p>
+      <p style="color:#202b25;font-size:16px;">${safeName}! 🌸</p>
       <p style="color:#565d54;line-height:1.9;">ได้รับการยืนยันแล้วนะคะ — ดีใจมากเลยที่จะได้เจอกันในวันที่ 11 กรกฎาคม!</p>
       <p style="color:#565d54;line-height:1.9;">ถ้าอยากแก้ไขข้อมูลอะไรก็ตาม ไม่ว่าจะเป็นเรื่องอาหาร คนมาด้วย หรืออะไรก็ได้ — กดลิงก์ด้านล่างได้เลยนะคะ เก็บอีเมลนี้ไว้ด้วย เพราะเป็นลิงก์ส่วนตัวของคุณ</p>
       <div style="text-align:center;margin:35px 0;">
@@ -257,7 +285,7 @@ function sendEditEmail(email, name, token, lang) {
       <p style="color:#565d54;font-size:13px;letter-spacing:3px;text-transform:uppercase;margin:6px 0 0;">July 11, 2027</p>
     </div>
     <div style="padding:40px;">
-      <p style="color:#202b25;font-size:16px;">${name}! 🌸</p>
+      <p style="color:#202b25;font-size:16px;">${safeName}! 🌸</p>
       <p style="color:#565d54;line-height:1.8;">You're officially on the list — we are SO excited to see you on July 11th!</p>
       <p style="color:#565d54;line-height:1.8;">If anything changes between now and then — plus one, dietary needs, anything at all — just use the button below to update your RSVP. Hang onto this email, it's your personal link and always yours to use.</p>
       <div style="text-align:center;margin:35px 0;">
@@ -384,4 +412,13 @@ function jsonOut(obj) {
   return ContentService
     .createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+function escapeHtml_(value) {
+  return (value || '').toString()
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
