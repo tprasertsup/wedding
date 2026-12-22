@@ -529,21 +529,39 @@
           }
           const successTitle = document.querySelector('#env-success .env-success-title');
           const successSub = document.getElementById('env-success-sub');
+          const noEmail = !emailVal;
           if (session.value === 'unable') {
             const titleKey = 'rsvp.sent.decline.title';
             const subKey = 'rsvp.sent.decline.sub';
             successTitle.dataset.i18n = titleKey;
-            successSub.dataset.i18n = subKey;
             successTitle.innerHTML = T[currentLang][titleKey];
-            successSub.innerHTML = T[currentLang][subKey];
-          } else if (successSub && data.emailSent !== true) {
-            successSub.textContent = data.emailSent === false
-              ? (currentLang === 'th'
-                  ? 'บันทึก RSVP ของคุณแล้วแต่ส่งอีเมลยืนยันไม่สำเร็จ กรุณาติดต่อไนน์หรือทอม'
-                  : 'Your RSVP is saved, but the confirmation email could not be sent. Please contact Nine or Tom.')
-              : (currentLang === 'th'
-                  ? 'บันทึก RSVP ของคุณแล้ว ไนน์ & ทอม ไม่ได้ส่งอีเมลเพราะไม่ได้ระบุอีเมล'
-                  : 'Your RSVP is saved. Nine & Tom will celebrate with you — no email was sent because none was provided.');
+            if (noEmail) {
+              successSub.dataset.i18n = 'rsvp.sent.decline.sub.noemail';
+              successSub.innerHTML = T[currentLang]['rsvp.sent.decline.sub.noemail'];
+            } else if (data.emailSent === false) {
+              successSub.dataset.i18n = '';
+              successSub.textContent = currentLang === 'th'
+                ? 'บันทึก RSVP ของคุณแล้วแต่ส่งอีเมลยืนยันไม่สำเร็จ กรุณาติดต่อไนน์หรือทอม'
+                : 'Your RSVP is saved, but the confirmation email could not be sent. Please contact Nine or Tom.';
+            } else {
+              successSub.dataset.i18n = subKey;
+              successSub.innerHTML = T[currentLang][subKey];
+            }
+          } else if (successSub) {
+            if (noEmail) {
+              successSub.dataset.i18n = 'rsvp.sent.sub.noemail';
+              successSub.innerHTML = T[currentLang]['rsvp.sent.sub.noemail'];
+            } else if (data.emailSent === false) {
+              successSub.dataset.i18n = '';
+              successSub.textContent = currentLang === 'th'
+                ? 'บันทึก RSVP ของคุณแล้วแต่ส่งอีเมลยืนยันไม่สำเร็จ กรุณาติดต่อไนน์หรือทอม'
+                : 'Your RSVP is saved, but the confirmation email could not be sent. Please contact Nine or Tom.';
+            } else if (data.emailSent !== true) {
+              successSub.dataset.i18n = '';
+              successSub.textContent = currentLang === 'th'
+                ? 'บันทึก RSVP ของคุณแล้ว'
+                : 'Your RSVP is saved.';
+            }
           }
           // 1) fade the form out
           form.style.opacity = '0';
