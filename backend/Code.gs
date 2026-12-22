@@ -127,7 +127,11 @@ function createRSVP(data) {
   if (email) {
     emailSent = true;
     try {
-      sendEditEmail(email, data.name.trim(), token, lang, data.session);
+      sendEditEmail(email, data.name.trim(), token, lang, data.session, {
+        dietary: data.dietary || '',
+        plusone: data.plusone || 'no',
+        plusoneName: (data.plusoneName || '').trim()
+      });
     } catch (err) {
       emailSent = false;
       console.error('RSVP confirmation email failed for ' + email + ': ' + err.message);
@@ -160,20 +164,49 @@ function updateRSVP(data) {
   const sheet = getSheet();
   const r = row.rowIndex;
 
-  if (data.name)       sheet.getRange(r, 3).setValue(data.name.trim());
-  if (data.phone !== undefined) sheet.getRange(r, 5).setValue(data.phone.trim());
-  if (data.preferredName !== undefined) sheet.getRange(r, 6).setValue(data.preferredName.trim());
-  if (data.lineId !== undefined) sheet.getRange(r, 7).setValue(data.lineId.trim());
-  if (data.session)    sheet.getRange(r, 8).setValue(data.session);
-  if (data.dietary !== undefined) sheet.getRange(r, 9).setValue(data.dietary);
-  if (data.plusone)    sheet.getRange(r, 10).setValue(data.plusone);
-  if (data.plusoneName !== undefined) sheet.getRange(r, 11).setValue(data.plusoneName.trim());
-  if (data.notes !== undefined) sheet.getRange(r, 12).setValue(data.notes.trim());
-  if (data.blessing !== undefined) sheet.getRange(r, 13).setValue(data.blessing.trim());
+  // Compare the saved response with the incoming update before sending email.
+  // Keep omitted fields unchanged (the edit page may submit partial updates).
+  const previous = row.data.slice();
+  const next = previous.slice();
+  if (data.name) next[2] = data.name.trim();
+  if (data.phone !== undefined) next[4] = data.phone.trim();
+  if (data.preferredName !== undefined) next[5] = data.preferredName.trim();
+  if (data.lineId !== undefined) next[6] = data.lineId.trim();
+  if (data.session) next[7] = data.session;
+  if (data.dietary !== undefined) next[8] = data.dietary;
+  if (data.plusone) next[9] = data.plusone;
+  if (data.plusoneName !== undefined) next[10] = data.plusoneName.trim();
+  if (data.notes !== undefined) next[11] = data.notes.trim();
+  if (data.blessing !== undefined) next[12] = data.blessing.trim();
+
+  const details = rsvpEmailDetails_(next);
+  const oldDetails = rsvpEmailDetails_(previous);
+  const meaningfulChange = previous[7] !== next[7] ||
+    oldDetails.dietary !== details.dietary ||
+    oldDetails.plusone !== details.plusone ||
+    oldDetails.plusoneName !== details.plusoneName;
+
+  // Save only changed fields, leaving the token, email and language intact.
+  [2, 4, 5, 6, 7, 8, 9, 10, 11, 12].forEach(function(i) {
+    if (next[i] !== previous[i]) sheet.getRange(r, i + 1).setValue(next[i]);
+  });
   sheet.getRange(r, 15).setValue(new Date().toISOString());
 
   rebuildGuestLists();
-  return jsonOut({ success: true });
+
+  // Delivery failure must not undo a successfully saved RSVP.
+  let emailSent = null;
+  const email = (next[3] || '').toString().trim();
+  if (meaningfulChange && email) {
+    try {
+      sendEditEmail(email, next[2], previous[1], next[15], next[7], details, previous[7]);
+      emailSent = true;
+    } catch (err) {
+      emailSent = false;
+      console.error('RSVP update email failed: ' + err.message);
+    }
+  }
+  return jsonOut({ success: true, emailSent: emailSent });
 }
 
 function getRSVP(token) {
@@ -239,11 +272,27 @@ function findRowByEmail(email) {
 
 // --------------- Email ---------------
 
-function sendEditEmail(email, name, token, lang, session) {
+// Only attendance-related details are eligible for email notifications.
+// Ignore a hidden/stale plus-one name when no plus one is selected.
+function rsvpEmailDetails_(row) {
+  const plusone = row[9] === 'yes' ? 'yes' : 'no';
+  return {
+    dietary: (row[8] || '').toString().trim(),
+    plusone: plusone,
+    plusoneName: plusone === 'yes' ? (row[10] || '').toString().trim() : ''
+  };
+}
+
+// previousSession is supplied only for update emails.
+function sendEditEmail(email, name, token, lang, session, details, previousSession) {
+  details = details || {};
   const WEBSITE_URL = 'https://nineandtom.vercel.app';
   const editUrl = `${WEBSITE_URL}/edit.html?token=${encodeURIComponent(token)}`;
   const isThai = lang === 'th';
   const isUnable = session === 'unable';
+  const isUpdate = previousSession !== undefined;
+  const newlyAttending = isUpdate && previousSession === 'unable' && !isUnable;
+  const newlyUnable = isUpdate && previousSession !== 'unable' && isUnable;
 
   // Match the wedding website's ivory, forest green and dusty rose palette.
   // Use email-safe fonts and table layouts rather than relying on web fonts.
@@ -311,17 +360,65 @@ function sendEditEmail(email, name, token, lang, session) {
     signature: 'Nine & Tom',
     website: 'Wedding website'
   };
+  if (isUpdate) {
+    copy.subject = isThai
+      ? 'อัปเดตการตอบรับแล้ว | Nine & Tom · 11 กรกฎาคม 2570'
+      : 'RSVP updated | Nine & Tom · July 11, 2027';
+    copy.eyebrow = isThai ? 'RSVP · อัปเดต' : 'RSVP · UPDATE';
+    copy.summary = isThai ? 'การตอบรับล่าสุดของคุณ' : 'Your updated RSVP';
+    if (newlyAttending) {
+      copy.heading = isThai ? 'ดีใจมากที่จะได้เจอกัน!' : 'We’re so happy you can make it!';
+      copy.message = isThai
+        ? 'ขอบคุณที่อัปเดตการตอบรับนะคะ ดีใจมากที่คุณสามารถมาร่วมงานได้ และเราตั้งตารอที่จะได้ฉลองวันพิเศษนี้ด้วยกันค่ะ'
+        : 'Thank you for updating your RSVP. We’re delighted that you’ll be joining us on our special day.';
+    } else if (newlyUnable) {
+      copy.heading = isThai ? 'ขอบคุณที่แจ้งให้เราทราบ' : 'Thank you for letting us know';
+      copy.message = isThai
+        ? 'เราได้รับการอัปเดตการตอบรับแล้วนะคะ เสียดายที่ไม่ได้เจอกันในวันงาน แต่เราเข้าใจดีว่าแผนต่าง ๆ อาจเปลี่ยนแปลงได้ หวังว่าจะมีโอกาสได้พบกันเร็ว ๆ นี้ค่ะ'
+        : 'We’ve received your updated RSVP. We’ll miss having you with us, but we completely understand that plans can change. We hope to see you again soon!';
+    } else {
+      copy.heading = isThai ? 'อัปเดตการตอบรับเรียบร้อยแล้ว' : 'Your RSVP has been updated';
+      copy.message = isThai
+        ? (isUnable
+          ? 'ขอบคุณที่อัปเดตข้อมูลนะคะ เราบันทึกการตอบรับล่าสุดของคุณเรียบร้อยแล้วค่ะ'
+          : 'ขอบคุณที่อัปเดตข้อมูลนะคะ เราบันทึกการตอบรับล่าสุดของคุณเรียบร้อยแล้ว และตั้งตารอที่จะได้เจอกันค่ะ')
+        : (isUnable
+          ? 'Thank you for keeping us up to date. We’ve saved your latest RSVP details.'
+          : 'Thank you for keeping us up to date! We’ve saved your latest RSVP details and look forward to celebrating with you.');
+    }
+  }
+
+  // Do not show guest counts or dietary details for declined invitations.
+  const summaryLines = [];
+  if (!isUnable) {
+    const hasPlusOne = details.plusone === 'yes';
+    const plusOneName = (details.plusoneName || '').toString().trim();
+    const dietary = (details.dietary || '').toString().trim();
+    summaryLines.push(isThai
+      ? 'จำนวนผู้ร่วมงาน: ' + (hasPlusOne ? '2 คน' : '1 คน')
+      : 'Guests: ' + (hasPlusOne ? '2' : '1'));
+    if (hasPlusOne && plusOneName) {
+      summaryLines.push((isThai ? 'ผู้ติดตาม: ' : 'Plus one: ') + plusOneName);
+    }
+    if (dietary) {
+      summaryLines.push((isThai ? 'ข้อจำกัดด้านอาหาร: ' : 'Dietary requirements: ') + dietary);
+    }
+  }
   const esc = escapeHtml_;
   const safeUrl = esc(editUrl);
   const detailHtml = attendance && attendance.detail
     ? `<p style="margin:7px 0 0;font-family:${sans};font-size:13px;line-height:1.7;color:${c.muted};">${esc(attendance.detail).replace(/ \| /g, '<br>')}</p>`
     : '';
+  const summaryHtml = summaryLines.map(function(line) {
+    return `<p style="margin:7px 0 0;font-family:${sans};font-size:13px;line-height:1.7;color:${c.muted};overflow-wrap:break-word;">${esc(line)}</p>`;
+  }).join('');
   const attendanceHtml = attendance ? `
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:collapse;margin:0;">
       <tr><td style="background-color:${c.page};border-left:2px solid ${c.rose};padding:17px 20px;">
         <p style="margin:0 0 7px;font-family:${sans};font-size:10px;line-height:1.5;letter-spacing:1.5px;text-transform:uppercase;color:${c.muted};">${esc(copy.summary)}</p>
         <p style="margin:0;font-family:${serif};font-size:20px;line-height:1.5;color:${c.ink};">${esc(attendance.title)}</p>
         ${detailHtml}
+        ${summaryHtml}
       </td></tr>
     </table>` : '';
 
@@ -370,7 +467,8 @@ function sendEditEmail(email, name, token, lang, session) {
     'Nine & Tom', `${copy.date} · Le Pasiri, Nonthaburi`, '',
     copy.heading, '', copy.greeting, copy.message, '',
     attendance ? `${copy.summary}: ${attendance.title}` : '',
-    attendance ? attendance.detail.replace(/ \| /g, '\n') : '', '',
+    attendance ? attendance.detail.replace(/ \| /g, '\n') : '',
+    ...summaryLines, '',
     copy.edit, `${copy.button}: ${editUrl}`, copy.deadline,
     copy.privateLink, '', copy.contact, '', copy.closing,
     copy.signature, '', `${copy.website}: ${WEBSITE_URL}/`
