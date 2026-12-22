@@ -142,8 +142,8 @@
     <div class="state" id="state-success">
       <div class="success-wrap">
         <div class="success-icon">🌸</div>
-        <h2>Changes Saved!</h2>
-        <p>Your RSVP has been updated. We look forward to celebrating with you on July 11, 2027.</p>
+        <h2 id="success-title">Changes Saved!</h2>
+        <p id="success-message">Your RSVP has been updated. We look forward to celebrating with you on July 11, 2027.</p>
         <p class="success-love">With love, Nine &amp; Tom</p>
       </div>
     </div>
@@ -261,6 +261,14 @@
       const data = await res.json();
 
       if (data.success) {
+        const declined = session.value === 'unable';
+        document.getElementById('success-title').textContent = declined
+          ? 'Thank you for letting us know.'
+          : 'Changes Saved!';
+        document.getElementById('success-message').textContent = declined
+          ? 'We’ll miss having you with us on our wedding day.'
+          : 'Your RSVP has been updated. We look forward to celebrating with you on July 11, 2027.';
+        document.querySelector('.success-love').hidden = declined;
         showState('state-success');
       } else {
         alert(data.error || 'Something went wrong. Please try again.');

@@ -527,8 +527,16 @@
           if (data.emailSent === false) {
             alert('Your RSVP was saved, but the confirmation email could not be sent. Please contact Nine & Tom and keep this browser page open.');
           }
+          const successTitle = document.querySelector('#env-success .env-success-title');
           const successSub = document.getElementById('env-success-sub');
-          if (successSub && data.emailSent !== true) {
+          if (session.value === 'unable') {
+            const titleKey = 'rsvp.sent.decline.title';
+            const subKey = 'rsvp.sent.decline.sub';
+            successTitle.dataset.i18n = titleKey;
+            successSub.dataset.i18n = subKey;
+            successTitle.innerHTML = T[currentLang][titleKey];
+            successSub.innerHTML = T[currentLang][subKey];
+          } else if (successSub && data.emailSent !== true) {
             successSub.textContent = data.emailSent === false
               ? (currentLang === 'th'
                   ? 'บันทึก RSVP ของคุณแล้วแต่ส่งอีเมลยืนยันไม่สำเร็จ กรุณาติดต่อไนน์หรือทอม'
