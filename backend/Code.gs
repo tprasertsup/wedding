@@ -127,7 +127,7 @@ function createRSVP(data) {
   if (email) {
     emailSent = true;
     try {
-      sendEditEmail(email, data.name.trim(), token, lang);
+      sendEditEmail(email, data.name.trim(), token, lang, data.session);
     } catch (err) {
       emailSent = false;
       console.error('RSVP confirmation email failed for ' + email + ': ' + err.message);
@@ -239,78 +239,149 @@ function findRowByEmail(email) {
 
 // --------------- Email ---------------
 
-function sendEditEmail(email, name, token, lang) {
-  // Update WEBSITE_URL before deploying
+function sendEditEmail(email, name, token, lang, session) {
   const WEBSITE_URL = 'https://nineandtom.vercel.app';
-  const editUrl = `${WEBSITE_URL}/edit.html?token=${token}`;
+  const editUrl = `${WEBSITE_URL}/edit.html?token=${encodeURIComponent(token)}`;
+  const isThai = lang === 'th';
+  const isUnable = session === 'unable';
 
-  const isThai = (lang === 'th');
-  const safeName = escapeHtml_(name);
+  // Match the wedding website's ivory, forest green and dusty rose palette.
+  // Use email-safe fonts and table layouts rather than relying on web fonts.
+  const c = {
+    page: '#f5f2e9', paper: '#faf8f1', ink: '#232b25',
+    muted: '#4e544b', line: '#d5d0c5', rose: '#a47c7e'
+  };
+  const serif = isThai ? 'Georgia, Tahoma, serif' : 'Georgia, Times New Roman, serif';
+  const sans = 'Arial, Tahoma, sans-serif';
 
-  const subject = isThai
-    ? 'ยืนยัน RSVP งานแต่งงานไนน์ & ทอม — 11 กรกฎาคม 2570'
-    : "RSVP Confirmation — Nine & Tom's Wedding · July 11, 2027";
+  const sessions = {
+    afternoon: isThai
+      ? { title: 'ช่วงบ่าย', detail: '15:30 น. · พิธีแห่ขันหมากและยกน้ำชา' }
+      : { title: 'Afternoon', detail: '15:30 · Khan Maak & Tea Ceremony' },
+    evening: isThai
+      ? { title: 'ช่วงเย็น', detail: '18:00 น. · งานเลี้ยงฉลองมงคลสมรส' }
+      : { title: 'Evening', detail: '18:00 · Reception & Dinner' },
+    both: isThai
+      ? { title: 'ทั้งสองช่วง', detail: '15:30 น. · พิธีแห่ขันหมากและยกน้ำชา | 18:00 น. · งานเลี้ยงฉลองมงคลสมรส' }
+      : { title: 'Both sessions', detail: '15:30 · Khan Maak & Tea Ceremony | 18:00 · Reception & Dinner' },
+    unable: isThai
+      ? { title: 'ไม่สามารถมาร่วมงานได้', detail: '' }
+      : { title: 'Unable to attend', detail: '' }
+  };
+  const attendance = sessions[session];
 
-  const html = isThai ? `
-  <div style="font-family:'Noto Serif Thai',Georgia,serif;max-width:580px;margin:0 auto;background:#f7f3eb;padding:0;border:1px solid #c6aead;">
-    <div style="background:#efe8da;padding:40px 40px 30px;text-align:center;border-bottom:1px solid #a47c7e;">
-      <h1 style="font-family:'Noto Serif Thai',Georgia,serif;font-size:28px;color:#232b25;margin:0;font-weight:400;letter-spacing:1px;">ไนน์ &amp; ทอม</h1>
-      <p style="color:#4e544b;font-size:13px;letter-spacing:2px;margin:6px 0 0;">11 กรกฎาคม 2570</p>
-    </div>
-    <div style="padding:40px;">
-      <p style="color:#232b25;font-size:16px;">${safeName}! 🌸</p>
-      <p style="color:#4e544b;line-height:1.9;">ได้รับการยืนยันแล้วนะคะ — ดีใจมากเลยที่จะได้เจอกันในวันที่ 11 กรกฎาคม!</p>
-      <p style="color:#4e544b;line-height:1.9;">ถ้าอยากแก้ไขข้อมูลอะไรก็ตาม ไม่ว่าจะเป็นเรื่องอาหาร คนมาด้วย หรืออะไรก็ได้ — กดลิงก์ด้านล่างได้เลยนะคะ เก็บอีเมลนี้ไว้ด้วย เพราะเป็นลิงก์ส่วนตัวของคุณ</p>
-      <div style="text-align:center;margin:35px 0;">
-        <a href="${editUrl}"
-           style="display:inline-block;background:#232b25;border:2px solid #232b25;color:#f7f3eb;padding:14px 36px;
-                  text-decoration:none;font-size:12px;letter-spacing:2px;
-                  text-transform:uppercase;font-family:Archivo,Arial,sans-serif;">
-          อัปเดต RSVP ของฉัน
-        </a>
-      </div>
-      <p style="color:#4e544b;font-size:12px;line-height:1.8;text-align:center;">
-        ขอให้แก้ไขภายใน <strong>1 มิถุนายน 2570</strong> นะคะ เผื่อมีอะไรเปลี่ยนแปลง<br>
-        มีคำถามอะไรก็ทักหาไนน์หรือทอมได้เลยค่ะ 😊
-      </p>
-      <hr style="border:none;border-top:1px solid #a47c7e;margin:30px 0;">
-      <p style="color:#232b25;font-size:14px;font-style:italic;text-align:center;">
-        รอเจอคุณนะคะ 🌸<br>— ไนน์ & ทอม
-      </p>
-    </div>
-  </div>` : `
-  <div style="font-family:'EB Garamond',Georgia,serif;max-width:580px;margin:0 auto;background:#f7f3eb;padding:0;border:1px solid #c6aead;">
-    <div style="background:#efe8da;padding:40px 40px 30px;text-align:center;border-bottom:1px solid #a47c7e;">
-      <h1 style="font-family:Gloock,'Cormorant Garamond',Georgia,serif;font-size:28px;color:#232b25;margin:0;font-weight:400;letter-spacing:1px;">Nine &amp; Tom</h1>
-      <p style="color:#4e544b;font-size:13px;letter-spacing:3px;text-transform:uppercase;margin:6px 0 0;">July 11, 2027</p>
-    </div>
-    <div style="padding:40px;">
-      <p style="color:#232b25;font-size:16px;">${safeName}! 🌸</p>
-      <p style="color:#4e544b;line-height:1.8;">You're officially on the list — we are SO excited to see you on July 11th!</p>
-      <p style="color:#4e544b;line-height:1.8;">If anything changes between now and then — plus one, dietary needs, anything at all — just use the button below to update your RSVP. Hang onto this email, it's your personal link and always yours to use.</p>
-      <div style="text-align:center;margin:35px 0;">
-        <a href="${editUrl}"
-           style="display:inline-block;background:#232b25;border:2px solid #232b25;color:#f7f3eb;padding:14px 36px;
-                  text-decoration:none;font-size:12px;letter-spacing:3px;
-                  text-transform:uppercase;font-family:Archivo,Arial,sans-serif;">
-          Update My RSVP
-        </a>
-      </div>
-      <p style="color:#4e544b;font-size:12px;line-height:1.7;text-align:center;">
-        Kindly update by <strong>June 1, 2027</strong> if anything changes.<br>
-        Questions? Just reach out to Nine or Tom directly — we don't bite 😊
-      </p>
-      <hr style="border:none;border-top:1px solid #a47c7e;margin:30px 0;">
-      <p style="color:#232b25;font-size:14px;font-style:italic;text-align:center;">
-        Can't wait to celebrate with you 🌸<br>— Nine &amp; Tom
-      </p>
-    </div>
-  </div>`;
+  const copy = isThai ? {
+    subject: 'ได้รับการตอบรับแล้ว | Nine & Tom · 11 กรกฎาคม 2570',
+    date: '11 กรกฎาคม 2570',
+    eyebrow: 'RSVP',
+    heading: isUnable ? 'ขอบคุณที่แจ้งให้เราทราบ' : 'ได้รับการตอบรับแล้ว',
+    greeting: `สวัสดีค่ะ คุณ${name}`, 
+    message: isUnable
+      ? 'ขอบคุณที่สละเวลาตอบกลับมานะคะ เสียดายที่ไม่ได้เจอกันในวันงาน แต่เราหวังว่าจะมีโอกาสได้พบกันในเร็ว ๆ นี้ ขอบคุณที่เป็นส่วนหนึ่งในเรื่องราวของเราค่ะ'
+      : 'ขอบคุณที่ตอบรับมาร่วมงานแต่งงานของเรานะคะ ดีใจมากที่จะได้เจอกันและมีคุณร่วมเป็นส่วนหนึ่งในวันพิเศษของเรา',
+    summary: 'การตอบรับของคุณ',
+    edit: isUnable
+      ? 'หากแผนเปลี่ยนแปลงและสามารถมาร่วมงานได้ สามารถอัปเดตการตอบรับผ่านลิงก์ส่วนตัวด้านล่างได้เลยนะคะ'
+      : 'หากมีการเปลี่ยนแปลงเรื่องการเข้าร่วมงาน ผู้ติดตาม หรืออาหาร สามารถแก้ไขข้อมูลผ่านลิงก์ส่วนตัวด้านล่างได้เลยนะคะ',
+    button: 'แก้ไขการตอบรับ',
+    deadline: 'กรุณาอัปเดตข้อมูลภายในวันที่ 1 มิถุนายน 2570',
+    privateLink: 'ลิงก์นี้เป็นลิงก์ส่วนตัวของคุณ กรุณาเก็บอีเมลนี้ไว้และไม่ส่งต่อลิงก์ให้ผู้อื่นนะคะ',
+    contact: 'หากมีคำถาม สามารถติดต่อไนน์หรือทอมได้โดยตรงค่ะ',
+    closing: 'ด้วยรัก',
+    signature: 'ไนน์ & ทอม',
+    website: 'เว็บไซต์งานแต่งงาน'
+  } : {
+    subject: 'RSVP received | Nine & Tom · July 11, 2027',
+    date: 'July 11, 2027',
+    eyebrow: 'RSVP',
+    heading: isUnable ? 'Thank you for letting us know' : 'Your RSVP is confirmed',
+    greeting: `Dear ${name},`,
+    message: isUnable
+      ? 'Thank you for taking the time to let us know. We’ll miss having you with us on our wedding day, but we hope to see you again soon. Thank you for being part of our story.'
+      : 'Thank you for saying yes to celebrating with us. We’re so happy to have you be part of our special day and can’t wait to share it with you.',
+    summary: 'Your response',
+    edit: isUnable
+      ? 'If your plans change and you’re able to join us, you’re more than welcome to update your RSVP using your personal link below.'
+      : 'If your plans change, or you need to update your guest or dietary details, you can make changes using your personal link below.',
+    button: 'Update my RSVP',
+    deadline: 'Please make any changes by June 1, 2027.',
+    privateLink: 'Keep this email for future reference. Your RSVP link is personal to you, so please do not forward it.',
+    contact: 'If you have any questions, feel free to reach out to either of us.',
+    closing: 'With love,',
+    signature: 'Nine & Tom',
+    website: 'Wedding website'
+  };
+  const esc = escapeHtml_;
+  const safeUrl = esc(editUrl);
+  const detailHtml = attendance && attendance.detail
+    ? `<p style="margin:7px 0 0;font-family:${sans};font-size:13px;line-height:1.7;color:${c.muted};">${esc(attendance.detail).replace(/ \| /g, '<br>')}</p>`
+    : '';
+  const attendanceHtml = attendance ? `
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:collapse;margin:0;">
+      <tr><td style="background-color:${c.page};border-left:2px solid ${c.rose};padding:17px 20px;">
+        <p style="margin:0 0 7px;font-family:${sans};font-size:10px;line-height:1.5;letter-spacing:1.5px;text-transform:uppercase;color:${c.muted};">${esc(copy.summary)}</p>
+        <p style="margin:0;font-family:${serif};font-size:20px;line-height:1.5;color:${c.ink};">${esc(attendance.title)}</p>
+        ${detailHtml}
+      </td></tr>
+    </table>` : '';
+
+  const html = `<!doctype html>
+<html lang="${isThai ? 'th' : 'en'}">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background-color:${c.page};">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="${c.page}" style="background-color:${c.page};">
+    <tr><td align="center" style="padding:24px 12px;">
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="${c.paper}" style="max-width:560px;background-color:${c.paper};border:1px solid ${c.line};border-collapse:separate;color:${c.ink};">
+        <tr><td align="center" style="padding:32px 24px 25px;border-bottom:1px solid ${c.line};">
+          <p style="margin:0;font-family:Georgia,Times New Roman,serif;font-style:italic;font-size:35px;line-height:1.2;font-weight:400;color:${c.ink};">Nine &amp; Tom</p>
+          <p style="margin:13px 0 0;font-family:${sans};font-size:10px;line-height:1.7;letter-spacing:1.8px;text-transform:uppercase;color:${c.muted};">${esc(copy.date)} &middot; Le Pasiri, Nonthaburi</p>
+        </td></tr>
+        <tr><td style="padding:34px 28px 32px;">
+          <p style="margin:0 0 9px;font-family:${sans};font-size:10px;letter-spacing:3px;line-height:1.5;color:${c.muted};">${esc(copy.eyebrow)}</p>
+          <h1 style="margin:0 0 22px;font-family:${serif};font-size:29px;font-weight:400;line-height:1.3;color:${c.ink};">${esc(copy.heading)}</h1>
+          <p style="margin:0 0 10px;font-family:${serif};font-size:17px;line-height:1.7;color:${c.ink};">${esc(copy.greeting)}</p>
+          <p style="margin:0 0 24px;font-family:${serif};font-size:16px;line-height:1.8;color:${c.muted};">${esc(copy.message)}</p>
+          ${attendanceHtml}
+          <p style="margin:24px 0 21px;font-family:${serif};font-size:16px;line-height:1.8;color:${c.muted};">${esc(copy.edit)}</p>
+          <table role="presentation" align="center" cellspacing="0" cellpadding="0" border="0" style="margin:0 auto;">
+            <tr><td align="center" bgcolor="${c.ink}" style="background-color:${c.ink};border:1px solid ${c.ink};">
+              <a href="${safeUrl}" style="display:inline-block;padding:15px 30px;color:${c.paper};font-family:${sans};font-size:12px;line-height:1.5;letter-spacing:${isThai ? '0.5px' : '2px'};text-transform:uppercase;text-decoration:none;">${esc(copy.button)}</a>
+            </td></tr>
+          </table>
+          <p style="margin:17px 0 0;text-align:center;font-family:${sans};font-size:12px;line-height:1.7;color:${c.muted};">${esc(copy.deadline)}</p>
+          <p style="margin:8px 0 0;text-align:center;font-family:${sans};font-size:11px;line-height:1.7;color:${c.muted};">${esc(copy.privateLink)}</p>
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:28px 0 0;">
+            <tr><td align="center" style="border-top:1px solid ${c.line};padding:24px 0 0;">
+              <p style="margin:0;font-family:${serif};font-size:15px;line-height:1.7;color:${c.muted};">${esc(copy.contact)}</p>
+              <p style="margin:20px 0 0;font-family:${serif};font-size:15px;font-style:italic;line-height:1.6;color:${c.muted};">${esc(copy.closing)}</p>
+              <p style="margin:2px 0 0;font-family:${serif};font-size:23px;font-style:italic;line-height:1.4;color:${c.ink};">${esc(copy.signature)}</p>
+              <p style="margin:20px 0 0;font-family:${sans};font-size:11px;line-height:1.6;"><a href="${WEBSITE_URL}/" style="color:${c.muted};text-decoration:underline;">${esc(copy.website)}</a></p>
+            </td></tr>
+          </table>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>`;
+
+  // Plain-text fallback for clients that do not display HTML emails.
+  const body = [
+    'Nine & Tom', `${copy.date} · Le Pasiri, Nonthaburi`, '',
+    copy.heading, '', copy.greeting, copy.message, '',
+    attendance ? `${copy.summary}: ${attendance.title}` : '',
+    attendance ? attendance.detail.replace(/ \| /g, '\n') : '', '',
+    copy.edit, `${copy.button}: ${editUrl}`, copy.deadline,
+    copy.privateLink, '', copy.contact, '', copy.closing,
+    copy.signature, '', `${copy.website}: ${WEBSITE_URL}/`
+  ].join('\n');
 
   MailApp.sendEmail({
     to: email,
-    subject: subject,
+    subject: copy.subject,
+    body: body,
     htmlBody: html,
+    name: 'Nine & Tom',
     noReply: true
   });
 }
