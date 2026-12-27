@@ -281,8 +281,8 @@
           if (p.classList.contains('shown')) p.style.pointerEvents = isTop ? '' : 'none';
         });
         deck.classList.toggle('swipeable', ready && active.length > 0);
-        if (leftBtn)  leftBtn.disabled  = active.length <= 1;
-        if (rightBtn) rightBtn.disabled = dismissed.length === 0;
+        if (leftBtn)  leftBtn.disabled  = dismissed.length === 0;
+        if (rightBtn) rightBtn.disabled = active.length <= 1;
         if (shownEl)  shownEl.textContent = dismissed.length + 1;
       }
 
@@ -314,7 +314,7 @@
       observer.observe(section);
 
       // ── dismiss: flies out ──────────────────────────────────────────
-      function flyOut(el, dir = 'left') {
+      function flyOut(el, dir = 'right') {
         el.dataset.dismissed = '1';
         dismissed.push({ el, dir });
         const sign    = dir === 'right' ? '+' : '-';
@@ -369,11 +369,11 @@
       function moveDrag(x) {
         if (!drag || !drag.el) return;
         const dx = x - drag.startX;
-        if (dx < 0) {
+        if (dx > 0) {
           drag.el.style.transform = `translate(calc(var(--px,0%) + ${dx}px), var(--py,0%)) rotate(calc(var(--rot,0deg) + ${dx * 0.04}deg))`;
           drag.el.style.opacity   = String(Math.max(0.3, 1 - Math.abs(dx) / 220));
         } else {
-          const d = Math.min(dx * 0.15, 18);
+          const d = Math.max(dx * 0.15, -18);
           drag.el.style.transform = `translate(calc(var(--px,0%) + ${d}px), var(--py,0%)) rotate(calc(var(--rot,0deg) + ${d * 0.02}deg))`;
           drag.el.style.opacity   = '';
         }
@@ -385,10 +385,10 @@
         const { el } = drag;
         drag = null;
         deck.classList.remove('swiping');
-        if (dx <= -80) {
-          if (el && activeSorted().length > 1) flyOut(el);
+        if (dx >= 80) {
+          if (el && activeSorted().length > 1) flyOut(el, 'right');
           else snapBack(el);
-        } else if (dx >= 80) {
+        } else if (dx <= -80) {
           snapBack(el);
           if (dismissed.length > 0) flyIn();
         } else {
@@ -404,8 +404,8 @@
       window.addEventListener('pointermove', e => { if (drag && e.pointerType !== 'touch') moveDrag(e.clientX); });
       window.addEventListener('pointerup',   e => { if (drag && e.pointerType !== 'touch') endDrag(e.clientX); });
 
-      leftBtn?.addEventListener('click',  () => { const a = activeSorted(); if (a.length > 1) flyOut(a[0], 'left'); });
-      rightBtn?.addEventListener('click', () => flyIn());
+      leftBtn?.addEventListener('click',  () => flyIn());
+      rightBtn?.addEventListener('click', () => { const a = activeSorted(); if (a.length > 1) flyOut(a[0], 'right'); });
 
       document.addEventListener('langchange', updateUI);
     })();
